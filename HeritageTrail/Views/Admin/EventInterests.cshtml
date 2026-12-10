@@ -1,0 +1,3 @@
+@model HeritageTrail.Models.Event
+@{ ViewData["Title"] = "Người quan tâm"; }
+<section class="container"><h1>Người quan tâm: @Model.Name</h1><a class="btn" asp-action="EventInterestsCsv" asp-route-id="@Model.Id">Xuất CSV</a><div class="info-panel table-scroll"><table><thead><tr><th>Email</th><th>Họ tên</th><th>Ngày quan tâm</th></tr></thead><tbody>@foreach (var interest in Model.Interests) { <tr><td>@interest.User?.Email</td><td>@interest.User?.FullName</td><td>@interest.CreatedAt.ToString("dd/MM/yyyy HH:mm")</td></tr> }</tbody></table></div></section>

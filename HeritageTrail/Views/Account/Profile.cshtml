@@ -1,0 +1,3 @@
+@model HeritageTrail.ViewModels.ProfileViewModel
+@{ ViewData["Title"] = "Hồ sơ cá nhân"; }
+<section class="container auth-container"><div class="auth-card"><h1>Hồ sơ cá nhân</h1>@if (TempData["Success"] is not null) { <p class="success">@TempData["Success"]</p> }<form method="post" class="stack-form"><div asp-validation-summary="ModelOnly" class="validation"></div><label>Họ và tên<input asp-for="FullName" /></label><span asp-validation-for="FullName" class="validation"></span><label>Email<input asp-for="Email" /></label><span asp-validation-for="Email" class="validation"></span><label>Địa chỉ<input asp-for="Address" /></label><button class="btn">Lưu hồ sơ</button></form><p><a asp-action="ChangePassword">Đổi mật khẩu</a></p></div></section>

@@ -1,6 +1,15 @@
 @model HeritageTrail.Models.Event
 @{ ViewData["Title"] = Model.Name; }
 <section class="page-banner"><span class="eyebrow green">CHI TIẾT SỰ KIỆN</span><h1>@Model.Name</h1><p>@Model.Location</p></section>
-<section class="container narrow"><div class="info-panel"><p><strong>Thời gian:</strong> @Model.StartAt.ToString("dd/MM/yyyy HH:mm")</p><p><strong>Địa điểm:</strong> @Model.Location</p><p>@Model.Description</p><p><strong>Số người quan tâm:</strong> @Model.Interests.Count</p>
-@if (User.Identity?.IsAuthenticated == true) { <form asp-action="ToggleInterest" method="post"><input type="hidden" name="eventId" value="@Model.Id" /><button class="btn">Quan tâm / Bỏ quan tâm</button></form> } else { <a class="btn" asp-controller="Account" asp-action="Login">Đăng nhập để quan tâm</a> }
+<section class="container narrow"><div class="info-panel">
+<p><strong>Danh mục:</strong> @Model.Category?.Name</p>
+<p><strong>Thời gian:</strong> @Model.StartAt.ToString("dd/MM/yyyy HH:mm") @if (Model.EndAt.HasValue) { <text>- @Model.EndAt.Value.ToString("dd/MM/yyyy HH:mm")</text> }</p>
+<p><strong>Địa điểm:</strong> @Model.VenueName @Model.VenueAddress @Model.Location</p>
+<p>@Model.Description</p>
+@if (!string.IsNullOrWhiteSpace(Model.LocationDescription)) { <p>@Model.LocationDescription</p> }
+@if (!string.IsNullOrWhiteSpace(Model.GoogleMapsUrl)) { <p><a class="text-link" href="@Model.GoogleMapsUrl" target="_blank">Xem trên Google Maps →</a></p> }
+@if (!string.IsNullOrWhiteSpace(Model.VideoUrl)) { <p><a class="text-link" href="@Model.VideoUrl" target="_blank">Xem video →</a></p> }
+@if (!string.IsNullOrWhiteSpace(Model.RelatedDocumentsUrl)) { <p><a class="text-link" href="@Model.RelatedDocumentsUrl" target="_blank">Tài liệu liên quan →</a></p> }
+<p><strong>Số người quan tâm:</strong> @Model.Interests.Count</p>
+@if (User.Identity?.IsAuthenticated == true) { <form asp-action="ToggleInterest" method="post"><input type="hidden" name="eventId" value="@Model.Id" /><button class="btn">Quan tâm / Bỏ quan tâm</button></form> } else { <a class="btn" asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Context.Request.Path">Đăng nhập để quan tâm</a> }
 </div></section>

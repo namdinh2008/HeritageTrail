@@ -14,6 +14,8 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     public DbSet<EventInterest> EventInterests => Set<EventInterest>();
     public DbSet<GalleryImage> GalleryImages => Set<GalleryImage>();
     public DbSet<ContactQuery> ContactQueries => Set<ContactQuery>();
+    public DbSet<AboutContent> AboutContents => Set<AboutContent>();
+    public DbSet<CategoryActivityHistory> CategoryActivityHistories => Set<CategoryActivityHistory>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
@@ -33,5 +35,13 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
         builder.Entity<EventInterest>()
             .HasOne(x => x.User).WithMany()
             .HasForeignKey(x => x.UserId).OnDelete(DeleteBehavior.Restrict);
+
+        builder.Entity<Event>()
+            .HasOne(x => x.Category).WithMany(x => x.Events)
+            .HasForeignKey(x => x.CategoryId).OnDelete(DeleteBehavior.Restrict);
+
+        builder.Entity<CategoryActivityHistory>()
+            .HasOne(x => x.Category).WithMany()
+            .HasForeignKey(x => x.CategoryId).OnDelete(DeleteBehavior.Restrict);
     }
 }

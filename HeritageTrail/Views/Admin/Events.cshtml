@@ -1,3 +1,46 @@
 @model IEnumerable<HeritageTrail.Models.Event>
 @{ ViewData["Title"] = "Quản lý sự kiện"; }
-<section class="container"><h1>Quản lý sự kiện</h1><div class="info-panel table-scroll"><table><thead><tr><th>Sự kiện</th><th>Địa điểm</th><th>Thời gian</th><th>Trạng thái</th><th>Quan tâm</th></tr></thead><tbody>@foreach (var item in Model) { <tr><td>@item.Name</td><td>@item.Location</td><td>@item.StartAt.ToString("dd/MM/yyyy HH:mm")</td><td>@item.Status</td><td>@item.Interests.Count</td></tr> }</tbody></table></div><p class="muted">Bản khởi tạo có danh sách quản lý; CRUD sự kiện có thể mở rộng ở giai đoạn tiếp theo.</p></section>
+<section class="container">
+    <div class="section-heading">
+        <div>
+            <h1>Quản lý sự kiện</h1>
+        </div>
+        <a class="btn" asp-action="CreateEvent">+ Thêm sự kiện</a>
+    </div>
+    <div class="info-panel table-scroll">
+        <table>
+            <thead>
+                <tr>
+                    <th>Sự kiện</th>
+                    <th>Danh mục</th>
+                    <th>Địa điểm</th>
+                    <th>Thời gian</th>
+                    <th>Trạng thái</th>
+                    <th>Quan tâm</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Name</td>
+                        <td>@item.Category?.Name</td>
+                        <td>@item.Location</td>
+                        <td>@item.StartAt.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>@item.Status</td>
+                        <td>@item.Interests.Count</td>
+                        <td>
+                            <a class="text-link" asp-action="EditEvent" asp-route-id="@item.Id">Sửa</a>
+                            <a class="text-link" asp-action="EventInterests" asp-route-id="@item.Id">Danh sách</a>
+                            <form method="post" asp-action="DeleteEvent" style="display:inline">
+                                <input type="hidden" name="id" value="@item.Id" />
+                                <button class="text-link">Xóa</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

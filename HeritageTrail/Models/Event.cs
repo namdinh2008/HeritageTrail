@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace HeritageTrail.Models;
 
-public enum EventStatus { Draft, Published, Cancelled }
+public enum EventStatus { Draft, Published, Unpublished, Cancelled, Deleted }
 
 public class Event
 {
@@ -17,6 +17,24 @@ public class Event
     [StringLength(180)]
     public string Location { get; set; } = string.Empty;
 
+    [StringLength(180)]
+    public string? VenueName { get; set; }
+
+    [StringLength(500)]
+    public string? VenueAddress { get; set; }
+
+    [StringLength(500)]
+    public string? LocationDescription { get; set; }
+
+    [StringLength(500)]
+    public string? GoogleMapsUrl { get; set; }
+
+    [StringLength(500)]
+    public string? VideoUrl { get; set; }
+
+    [StringLength(500)]
+    public string? RelatedDocumentsUrl { get; set; }
+
     public DateTime StartAt { get; set; }
     public DateTime? EndAt { get; set; }
 
@@ -25,6 +43,9 @@ public class Event
 
     public bool IsFeatured { get; set; }
     public EventStatus Status { get; set; } = EventStatus.Draft;
+
+    public int CategoryId { get; set; }
+    public Category? Category { get; set; }
 
     public ICollection<EventInterest> Interests { get; set; } = new List<EventInterest>();
 }

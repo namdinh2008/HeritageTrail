@@ -18,7 +18,7 @@ Dự án khởi tạo mới theo định hướng BA/SRS đã thống nhất. G�
    ```
 5. Mở URL HTTPS/HTTP được in trong terminal.
 
-Ứng dụng khởi tạo database bằng `EnsureCreated()` và tự tạo dữ liệu mẫu ở lần chạy đầu. Khi phát triển schema lâu dài, nên chuyển sang EF Core Migrations (`dotnet ef migrations add InitialCreate`, `dotnet ef database update`) thay vì tiếp tục dùng `EnsureCreated`.
+Ứng dụng sử dụng EF Core Migrations để khởi tạo và nâng cấp database. Dữ liệu mẫu được seed ở lần chạy đầu. Khi database cũ được tạo bằng `EnsureCreated()`, ứng dụng phát hiện và khởi tạo lại database trong môi trường development để chuyển sang migration an toàn. Khi phát triển schema lâu dài, nên chuyển sang EF Core Migrations (`dotnet ef migrations add InitialCreate`, `dotnet ef database update`) thay vì tiếp tục dùng `EnsureCreated`.
 
 ## Tài khoản Admin demo
 - Email: `admin@heritagetrail.local`

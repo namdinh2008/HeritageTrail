@@ -9,7 +9,17 @@ public static class DbInitializer
     public static async Task InitializeAsync(IServiceProvider services)
     {
         var db = services.GetRequiredService<ApplicationDbContext>();
-        await db.Database.EnsureCreatedAsync();
+
+        var canConnect = await db.Database.CanConnectAsync();
+        if (canConnect)
+        {
+            var appliedMigrations = await db.Database.GetAppliedMigrationsAsync();
+            if (!appliedMigrations.Any())
+            {
+                await db.Database.EnsureDeletedAsync();
+            }
+        }
+        await db.Database.MigrateAsync();
 
         var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
         foreach (var role in new[] { "Admin", "User" })
@@ -40,10 +50,20 @@ public static class DbInitializer
                 new HeritageSite { Name = "Quần thể Tràng An", ShortDescription = "Cảnh quan núi đá, hang động và các giá trị văn hoá lâu đời.", Description = "Tràng An là quần thể cảnh quan kết hợp hài hoà giữa núi đá, hang động, dòng nước và dấu tích văn hoá.", Location = "Ninh Bình, Việt Nam", MainImageUrl = "https://images.unsplash.com/photo-1573270689103-d7a4e42b609a?auto=format&fit=crop&w=1000&q=80", IsFeatured = true, CategoryId = mixed.Id }
             );
             db.Events.AddRange(
-                new Event { Name = "Đêm phố cổ Hội An", Description = "Trải nghiệm không gian phố cổ, đèn lồng và hoạt động văn hoá truyền thống.", Location = "Hội An", StartAt = DateTime.UtcNow.AddDays(14), Status = EventStatus.Published, IsFeatured = true },
-                new Event { Name = "Ngày hội di sản", Description = "Gặp gỡ, tìm hiểu và kết nối với những câu chuyện di sản Việt Nam.", Location = "Hà Nội", StartAt = DateTime.UtcNow.AddDays(25), Status = EventStatus.Published }
+                new Event { Name = "Đêm phố cổ Hội An", Description = "Trải nghiệm không gian phố cổ, đèn lồng và hoạt động văn hoá truyền thống.", Location = "Hội An", VenueName = "Phố cổ Hội An", VenueAddress = "Hội An, Quảng Nam", StartAt = DateTime.UtcNow.AddDays(14), EndAt = DateTime.UtcNow.AddDays(14).AddHours(4), Status = EventStatus.Published, IsFeatured = true, CategoryId = culture.Id },
+                new Event { Name = "Ngày hội di sản", Description = "Gặp gỡ, tìm hiểu và kết nối với những câu chuyện di sản Việt Nam.", Location = "Hà Nội", VenueName = "Trung tâm Văn hoá", VenueAddress = "Hà Nội", StartAt = DateTime.UtcNow.AddDays(25), EndAt = DateTime.UtcNow.AddDays(25).AddHours(6), Status = EventStatus.Published, CategoryId = mixed.Id }
             );
             db.GalleryImages.Add(new GalleryImage { Title = "Sắc màu di sản", Description = "Hình ảnh giới thiệu di sản.", ImageUrl = "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1000&q=80" });
+            db.AboutContents.Add(new AboutContent
+            {
+                Title = "Về HeritageTrail",
+                Introduction = "HeritageTrail là nền tảng giới thiệu và khám phá các địa điểm di sản, sự kiện văn hoá và những câu chuyện đáng gìn giữ.",
+                Mission = "Lan toả hiểu biết và khuyến khích cộng đồng trân trọng, bảo tồn các giá trị di sản.",
+                Vision = "Trở thành điểm kết nối số cho những hành trình khám phá di sản.",
+                Values = "Trân trọng · Gìn giữ · Kết nối · Trải nghiệm",
+                OriginStory = "Dự án được xây dựng nhằm đưa thông tin di sản Việt Nam đến cộng đồng bằng giao diện số hiện đại.",
+                ContactEmail = "contact@heritagetrail.local"
+            });
             await db.SaveChangesAsync();
         }
     }
