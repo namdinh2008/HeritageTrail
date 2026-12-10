@@ -1,0 +1,19 @@
+# Visual Studio / VS Code
+.vs/
+.vscode/
+*.user
+*.suo
+
+# Build output
+**/bin/
+**/obj/
+
+# Local configuration
+*.local.json
+
+# Logs
+*.log
+
+# OS files
+Thumbs.db
+.DS_Store

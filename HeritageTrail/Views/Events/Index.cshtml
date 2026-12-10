@@ -1,0 +1,6 @@
+@model IEnumerable<HeritageTrail.Models.Event>
+@{ ViewData["Title"] = "Sự kiện"; }
+<section class="page-banner"><span class="eyebrow green">LỊCH HOẠT ĐỘNG</span><h1>Sự kiện & hoạt động</h1><p>Cập nhật những hoạt động văn hoá và trải nghiệm di sản.</p></section>
+<section class="container"><form method="get" class="filter-bar"><input name="search" value="@ViewBag.Search" placeholder="Tìm sự kiện theo tên..." /><button class="btn">Tìm kiếm</button></form><div class="event-grid">
+@foreach (var item in Model) { <article class="event-card"><div class="date-tile"><strong>@item.StartAt.ToString("dd")</strong><span>@item.StartAt.ToString("MMM").ToUpper()</span></div><div><h3>@item.Name</h3><p>@item.Location · @item.StartAt.ToString("dd/MM/yyyy HH:mm")</p><p>@(item.Description.Length > 140 ? item.Description[..140] + "…" : item.Description)</p><a class="text-link" asp-action="Details" asp-route-id="@item.Id">Xem chi tiết →</a></div></article> }
+</div></section>

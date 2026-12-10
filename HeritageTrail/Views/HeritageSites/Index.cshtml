@@ -1,0 +1,17 @@
+@model IEnumerable<HeritageSite>
+@{ ViewData["Title"] = "Di sản"; }
+<section class="page-banner"><span class="eyebrow green">KHO TÀNG DI SẢN</span><h1>Khám phá di sản</h1><p>Tìm hiểu những địa danh mang giá trị lịch sử, văn hoá và thiên nhiên.</p></section>
+<section class="container">
+<form method="get" class="filter-bar">
+    <input name="search" value="@ViewBag.Search" placeholder="Tìm theo tên hoặc từ khoá..." />
+    <select name="categoryId"><option value="">Tất cả danh mục</option>@foreach (Category c in ViewBag.Categories) { <option value="@c.Id" selected="@(ViewBag.CategoryId == c.Id)">@c.Name</option> }</select>
+    <button class="btn">Tìm kiếm</button>
+</form>
+<div class="card-grid">
+@foreach (var site in Model)
+{
+    <article class="site-card"><img src="@(site.MainImageUrl ?? "/images/placeholder.svg")" alt="@site.Name" /><div class="card-body"><span class="tag">@site.Category?.Name</span><h3>@site.Name</h3><p>@site.ShortDescription</p><p class="muted">⌖ @site.Location</p><a class="text-link" asp-action="Details" asp-route-id="@site.Id">Xem chi tiết →</a></div></article>
+}
+</div>
+@if (!Model.Any()) { <p class="empty-state">Không tìm thấy di sản phù hợp.</p> }
+</section>

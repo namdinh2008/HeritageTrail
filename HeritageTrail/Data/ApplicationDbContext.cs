@@ -1,0 +1,37 @@
+using HeritageTrail.Models;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
+
+namespace HeritageTrail.Data;
+
+public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
+    : IdentityDbContext<ApplicationUser>(options)
+{
+    public DbSet<Category> Categories => Set<Category>();
+    public DbSet<HeritageSite> HeritageSites => Set<HeritageSite>();
+    public DbSet<Comment> Comments => Set<Comment>();
+    public DbSet<Event> Events => Set<Event>();
+    public DbSet<EventInterest> EventInterests => Set<EventInterest>();
+    public DbSet<GalleryImage> GalleryImages => Set<GalleryImage>();
+    public DbSet<ContactQuery> ContactQueries => Set<ContactQuery>();
+
+    protected override void OnModelCreating(ModelBuilder builder)
+    {
+        base.OnModelCreating(builder);
+
+        builder.Entity<HeritageSite>()
+            .HasOne(x => x.Category).WithMany(x => x.HeritageSites)
+            .HasForeignKey(x => x.CategoryId).OnDelete(DeleteBehavior.Restrict);
+
+        builder.Entity<Comment>()
+            .HasOne(x => x.User).WithMany()
+            .HasForeignKey(x => x.UserId).OnDelete(DeleteBehavior.Restrict);
+
+        builder.Entity<EventInterest>()
+            .HasIndex(x => new { x.EventId, x.UserId }).IsUnique();
+
+        builder.Entity<EventInterest>()
+            .HasOne(x => x.User).WithMany()
+            .HasForeignKey(x => x.UserId).OnDelete(DeleteBehavior.Restrict);
+    }
+}
