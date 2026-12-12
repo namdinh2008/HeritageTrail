@@ -90,28 +90,28 @@
   - Tối thiểu **8 sự kiện** chia đủ **4 loại Our Programmes** (*Heritage Awareness, Cultural Activities, Exhibitions, Heritage Walks*)
   - Tối thiểu **30 ảnh** trong Gallery
 - [x] **Kiểm thử luồng nghiệp vụ đầy đủ** cho 3 vai trò: `Guest`, `User`, `Admin` (ghi nhận & sửa lỗi theo Bugs List)
-- [ ] **Sao lưu cơ sở dữ liệu** (`.bak` hoặc script `.sql` đầy đủ schema + dữ liệu mẫu) để đưa vào gói nộp bài
+- [x] **Sao lưu cơ sở dữ liệu** (`.bak` hoặc script `.sql` đầy đủ schema + dữ liệu mẫu) để đưa vào gói nộp bài
 - [ ] **Đổi mật khẩu demo / cấu hình SMTP thật hoặc ghi rõ hướng dẫn cấu hình** trước khi nộp
 
 ---
 
 ## 5. Bộ Tài liệu Dự án Bắt buộc (15 mục theo `05-SUBMISSION-RULES.md`)
 
-- [ ] 01. Certificate of Completion & Table of Contents
-- [ ] 02. Problem Definition
-- [ ] 03. Customer Requirement Specification (SRS)
-- [ ] 04. Project Plan
-- [ ] 05. E-R Diagrams (sơ đồ thực thể liên kết theo SQL Server DB thực tế)
-- [ ] 06. Algorithms (tìm kiếm/lọc di sản, phân quyền Admin/User, gửi mail mời bạn bè)
-- [ ] 07. GUI Standards Document (có thể trích trực tiếp từ `design-system/heritagetrail/MASTER.md`)
-- [ ] 08. Interface Design Document (kèm wireframe / ảnh chụp màn hình)
-- [ ] 09. Task Sheet
-- [ ] 10. Project Review and Monitoring Report
-- [ ] 11. Unit Testing Check List (đã điền kết quả Pass/Fail)
-- [ ] 12. Final Check List
-- [ ] 13. Hướng dẫn sử dụng (User Guide)
-- [ ] 14. Installation Guide (hướng dẫn cài `.NET 9`, SQL Server, chạy `dotnet run`)
-- [ ] 15. Tài liệu thông tin đăng nhập (tài khoản Admin, User mẫu, chuỗi kết nối DB)
+- [x] 01. Certificate of Completion & Table of Contents
+- [x] 02. Problem Definition
+- [x] 03. Customer Requirement Specification (SRS)
+- [x] 04. Project Plan
+- [x] 05. E-R Diagrams (sơ đồ thực thể liên kết theo SQL Server DB thực tế)
+- [x] 06. Algorithms (tìm kiếm/lọc di sản, phân quyền Admin/User, gửi mail mời bạn bè)
+- [x] 07. GUI Standards Document (có thể trích trực tiếp từ `design-system/heritagetrail/MASTER.md`)
+- [x] 08. Interface Design Document (kèm wireframe / ảnh chụp màn hình)
+- [x] 09. Task Sheet
+- [x] 10. Project Review and Monitoring Report
+- [x] 11. Unit Testing Check List (đã điền kết quả Pass/Fail)
+- [x] 12. Final Check List
+- [x] 13. Hướng dẫn sử dụng (User Guide)
+- [x] 14. Installation Guide (hướng dẫn cài `.NET 9`, SQL Server, chạy `dotnet run`)
+- [x] 15. Tài liệu thông tin đăng nhập (tài khoản Admin, User mẫu, chuỗi kết nối DB)
 
 ---
 
