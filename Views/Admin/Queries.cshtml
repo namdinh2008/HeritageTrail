@@ -1,0 +1,87 @@
+@model IEnumerable<ContactQuery>
+@{
+    ViewData["Title"] = "Quản lý truy vấn (Queries)";
+    var currentStatus = ViewBag.Status as string ?? "";
+}
+<!-- Trang Admin xem, loc va nhap noi dung tra loi cho tung Query (FR-09 / UC20) -->
+<section class="container py-4 py-md-5">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+        <div>
+            <span class="ht-eyebrow mb-1">Admin · Hỗ trợ người dùng</span>
+            <h1 class="ht-section-title mb-0">Quản lý Truy vấn (Queries)</h1>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-sm @(string.IsNullOrEmpty(currentStatus) ? "btn-ht-primary" : "btn-ht-outline")" asp-action="Queries">Tất cả</a>
+            <a class="btn btn-sm @(currentStatus == "New" ? "btn-ht-primary" : "btn-ht-outline")" asp-action="Queries" asp-route-status="New">Chờ trả lời</a>
+            <a class="btn btn-sm @(currentStatus == "Replied" ? "btn-ht-primary" : "btn-ht-outline")" asp-action="Queries" asp-route-status="Replied">Đã trả lời</a>
+            <a class="btn btn-sm btn-ht-outline" asp-action="Index"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Dashboard</a>
+        </div>
+    </div>
+
+    @if (TempData["Success"] is string ok)
+    {
+        <div class="alert alert-success">@ok</div>
+    }
+    @if (TempData["Error"] is string err)
+    {
+        <div class="alert alert-danger">@err</div>
+    }
+
+    @if (Model.Any())
+    {
+        <div class="d-flex flex-column gap-3">
+            @foreach (var q in Model)
+            {
+                <article class="bg-white border rounded-3 shadow-sm p-4">
+                    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+                        <div>
+                            <h2 class="h5 mb-1">@q.Subject</h2>
+                            <div class="small text-secondary">
+                                <strong>@q.SenderName</strong> (@q.Email) · @q.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm")
+                            </div>
+                        </div>
+                        <span class="badge @(q.Status == QueryStatus.Replied ? "text-bg-success" : "text-bg-warning")">
+                            @(q.Status == QueryStatus.Replied ? "Replied" : "New")
+                        </span>
+                    </div>
+
+                    <p class="mb-3" style="white-space: pre-line;">@q.Message</p>
+
+                    @if (!string.IsNullOrWhiteSpace(q.ReplyContent))
+                    {
+                        <div class="p-3 rounded-3 mb-3 border-start border-4" style="background-color: var(--ht-accent-tint); border-color: var(--ht-accent) !important;">
+                            <div class="small fw-semibold mb-1" style="color: var(--ht-accent-hover);">
+                                Đã trả lời bởi @(q.RepliedBy ?? "Admin")
+                                @if (q.RepliedAt.HasValue)
+                                {
+                                    <span class="fw-normal text-secondary">· @q.RepliedAt.Value.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</span>
+                                }
+                            </div>
+                            <p class="small mb-0" style="white-space: pre-line;">@q.ReplyContent</p>
+                        </div>
+                    }
+
+                    <!-- Form nhap / cap nhat cau tra loi cua Admin -->
+                    <form asp-action="ReplyQuery" method="post" class="mt-2">
+                        <input type="hidden" name="id" value="@q.Id" />
+                        <label class="form-label small fw-semibold mb-1">
+                            @(string.IsNullOrWhiteSpace(q.ReplyContent) ? "Nhập câu trả lời" : "Cập nhật câu trả lời")
+                        </label>
+                        <div class="d-flex flex-column flex-md-row gap-2">
+                            <textarea name="replyContent" class="form-control form-control-sm" rows="2" required placeholder="Nhập nội dung phản hồi tới người dùng...">@q.ReplyContent</textarea>
+                            <button type="submit" class="btn btn-ht-primary btn-sm align-self-md-end flex-shrink-0 px-3">
+                                <i class="bi bi-send me-1" aria-hidden="true"></i>Lưu phản hồi
+                            </button>
+                        </div>
+                    </form>
+                </article>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="bg-white border rounded-3 p-5 text-center text-secondary">
+            Không có truy vấn nào phù hợp.
+        </div>
+    }
+</section>

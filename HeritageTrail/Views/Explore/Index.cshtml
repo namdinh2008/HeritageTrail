@@ -1,7 +1,0 @@
-@model IEnumerable<HeritageSite>
-@{ ViewData["Title"] = "Khám phá"; }
-<section class="page-banner"><span class="eyebrow green">BẢN ĐỒ TƯƠNG TÁC</span><h1>Khám phá di sản</h1><p>Tìm địa điểm và lọc theo danh mục.</p></section>
-<section class="container">
-<form method="get" class="filter-bar"><input name="search" value="@ViewBag.Search" placeholder="Tìm địa điểm..." /><select name="categoryId"><option value="">Tất cả danh mục</option>@foreach (Category c in ViewBag.Categories) { <option value="@c.Id" selected="@(ViewBag.CategoryId == c.Id)">@c.Name</option> }</select><button class="btn">Lọc</button></form>
-<div class="explore-layout"><div class="map-preview map-large"><span>⌖</span><strong>Bản đồ Explore</strong><small>Để hiển thị marker và lọc khoảng cách, hãy bổ sung toạ độ cho di sản và cấu hình Google Maps API.</small></div><div><h2>Địa điểm phù hợp</h2>@foreach (var site in Model) { <article class="mini-result"><strong>@site.Name</strong><p>@site.Category?.Name · @site.Location</p><a class="text-link" asp-controller="HeritageSites" asp-action="Details" asp-route-id="@site.Id">Xem chi tiết →</a></article> }</div></div>
-</section>

@@ -1,4 +1,0 @@
-@model IEnumerable<GalleryImage>
-@{ ViewData["Title"] = "Thư viện"; }
-<section class="page-banner"><span class="eyebrow green">KHOẢNH KHẮC DI SẢN</span><h1>Thư viện hình ảnh</h1><p>Những hình ảnh ghi lại vẻ đẹp của các vùng đất và di sản.</p></section>
-<section class="container"><div class="gallery-grid">@foreach (var item in Model) { <figure class="gallery-item"><img src="@item.ImageUrl" alt="@item.Title" /><figcaption><strong>@item.Title</strong><p>@item.Description</p></figcaption></figure> }</div></section>

@@ -3,7 +3,7 @@
 .vscode/
 *.user
 *.suo
-
+.agents
 # Build output
 **/bin/
 **/obj/

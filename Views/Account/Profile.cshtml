@@ -1,0 +1,63 @@
+@model ProfileViewModel
+@{
+    ViewData["Title"] = "Hồ sơ cá nhân";
+}
+<!-- Trang ho so ca nhan + lien ket nhanh den My Queries va Doi mat khau -->
+<section class="container py-5" style="max-width: 720px;">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+        <div>
+            <span class="ht-eyebrow mb-1">Tài khoản</span>
+            <h1 class="ht-section-title mb-0">Hồ sơ cá nhân</h1>
+        </div>
+        <div class="d-flex gap-2">
+            <a class="btn btn-ht-outline btn-sm" asp-action="MyQueries"><i class="bi bi-chat-left-text me-1" aria-hidden="true"></i>My Queries</a>
+            <a class="btn btn-ht-outline btn-sm" asp-action="ChangePassword"><i class="bi bi-key me-1" aria-hidden="true"></i>Đổi mật khẩu</a>
+        </div>
+    </div>
+
+    @if (TempData["Success"] is string msg)
+    {
+        <div class="alert alert-success">@msg</div>
+    }
+
+    <form method="post" class="bg-white border rounded-4 shadow-sm p-4">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="FullName" class="form-label fw-semibold small">Họ và tên *</label>
+                <input asp-for="FullName" class="form-control" required />
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Email" class="form-label fw-semibold small">Email *</label>
+                <input asp-for="Email" type="email" class="form-control" required />
+            </div>
+            <div class="col-md-6">
+                <label asp-for="PhoneNumber" class="form-label fw-semibold small">Số điện thoại</label>
+                <input asp-for="PhoneNumber" class="form-control" />
+            </div>
+            <div class="col-md-6">
+                <label asp-for="DateOfBirth" class="form-label fw-semibold small">Ngày sinh</label>
+                <input asp-for="DateOfBirth" type="date" class="form-control" />
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Occupation" class="form-label fw-semibold small">Nghề nghiệp</label>
+                <input asp-for="Occupation" class="form-control" />
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Organization" class="form-label fw-semibold small">Cơ quan / Tổ chức</label>
+                <input asp-for="Organization" class="form-control" />
+            </div>
+            <div class="col-md-6">
+                <label asp-for="InterestArea" class="form-label fw-semibold small">Nhóm di sản quan tâm</label>
+                <input asp-for="InterestArea" class="form-control" />
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Address" class="form-label fw-semibold small">Địa chỉ</label>
+                <input asp-for="Address" class="form-control" />
+            </div>
+            <div class="col-12 pt-2">
+                <button type="submit" class="btn btn-ht-primary">Lưu thay đổi</button>
+            </div>
+        </div>
+    </form>
+</section>

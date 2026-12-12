@@ -1,0 +1,145 @@
+@model IEnumerable<HeritageSite>
+@{
+    ViewData["Title"] = "Heritage Sites";
+    var categories = ViewBag.Categories as List<Category> ?? new();
+    var otherLocations = ViewBag.OtherLocations as List<OtherLocation> ?? new();
+    int currentPage = ViewBag.CurrentPage is int cp ? cp : 1;
+    int totalPages = ViewBag.TotalPages is int tp ? tp : 1;
+    int totalCount = ViewBag.TotalCount is int tc ? tc : Model.Count();
+}
+<!-- Trang danh sach Di san + bo loc danh muc + khung Other Heritage Locations -->
+<section class="page-banner">
+    <div class="container">
+        <span class="ht-eyebrow mb-2">Kho tàng di sản</span>
+        <h1 class="ht-section-title mb-2">Khám phá Heritage Sites</h1>
+        <p class="mb-0 text-secondary">Tìm hiểu lịch sử, kiến trúc và giá trị văn hoá của các di sản tiêu biểu theo từng danh mục.</p>
+    </div>
+</section>
+
+<section class="container py-4 py-md-5">
+    <!-- Thanh tim kiem va loc theo danh muc -->
+    <form method="get" class="bg-white border rounded-3 shadow-sm p-3 mb-4">
+        <div class="row g-2 align-items-center">
+            <div class="col-md-5">
+                <input name="search" value="@ViewBag.Search" class="form-control" placeholder="Tìm theo tên di sản, địa điểm..." />
+            </div>
+            <div class="col-md-4">
+                <select name="categoryId" class="form-select">
+                    <option value="">Tất cả danh mục</option>
+                    @foreach (var c in categories)
+                    {
+                        <option value="@c.Id" selected="@(ViewBag.CategoryId == c.Id)">@c.Name</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-3 d-grid">
+                <button type="submit" class="btn btn-ht-primary">
+                    <i class="bi bi-search me-1" aria-hidden="true"></i>Tìm kiếm
+                </button>
+            </div>
+        </div>
+    </form>
+
+    <!-- Hien thi tong so ket qua -->
+    <div class="d-flex justify-content-between align-items-center mb-3 small text-secondary">
+        <span>Tìm thấy <strong class="text-dark">@totalCount</strong> di sản</span>
+        @if (totalPages > 1)
+        {
+            <span>Trang @currentPage / @totalPages</span>
+        }
+    </div>
+
+    <!-- Luoi danh sach di san -->
+    @if (Model.Any())
+    {
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            @foreach (var site in Model)
+            {
+                <div class="col">
+                    <article class="ht-site-card h-100 d-flex flex-column">
+                        <div class="ht-site-media ht-tone-monuments">
+                            <img src="@(site.MainImageUrl ?? "/images/placeholder.svg")" alt="@site.Name" loading="lazy" />
+                            <div class="ht-site-media-scrim" aria-hidden="true"></div>
+                            <span class="ht-badge-category">@(site.Category?.Name ?? "Di sản")</span>
+                        </div>
+                        <div class="p-4 d-flex flex-column flex-grow-1">
+                            <h2 class="ht-site-title mb-2">
+                                <a asp-action="Details" asp-route-id="@site.Id">@site.Name</a>
+                            </h2>
+                            <p class="small text-secondary mb-2">
+                                <i class="bi bi-geo-alt me-1" aria-hidden="true"></i>@site.Location
+                            </p>
+                            <p class="small text-body mb-4 ht-clamp-3 flex-grow-1">@site.ShortDescription</p>
+                            <div class="pt-3 border-top">
+                                <a class="fw-semibold text-decoration-none small" asp-action="Details" asp-route-id="@site.Id">
+                                    Xem hồ sơ di sản <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            }
+        </div>
+
+        <!-- Phan trang Bootstrap 5 -->
+        @if (totalPages > 1)
+        {
+            <nav class="mt-4 d-flex justify-content-center" aria-label="Phân trang di sản">
+                <ul class="pagination">
+                    <li class="page-item @(currentPage <= 1 ? "disabled" : "")">
+                        <a class="page-link" asp-action="Index" asp-route-page="@(currentPage - 1)" asp-route-search="@ViewBag.Search" asp-route-categoryId="@ViewBag.CategoryId">Trước</a>
+                    </li>
+                    @for (int i = 1; i <= totalPages; i++)
+                    {
+                        <li class="page-item @(i == currentPage ? "active" : "")">
+                            <a class="page-link" asp-action="Index" asp-route-page="@i" asp-route-search="@ViewBag.Search" asp-route-categoryId="@ViewBag.CategoryId">@i</a>
+                        </li>
+                    }
+                    <li class="page-item @(currentPage >= totalPages ? "disabled" : "")">
+                        <a class="page-link" asp-action="Index" asp-route-page="@(currentPage + 1)" asp-route-search="@ViewBag.Search" asp-route-categoryId="@ViewBag.CategoryId">Sau</a>
+                    </li>
+                </ul>
+            </nav>
+        }
+    }
+    else
+    {
+        <div class="alert alert-light border text-center py-5">
+            <i class="bi bi-search fs-2 text-secondary mb-2 d-block" aria-hidden="true"></i>
+            <p class="mb-2 fw-semibold">Không tìm thấy di sản phù hợp.</p>
+            <a asp-action="Index" class="btn btn-ht-outline btn-sm">Xoá bộ lọc</a>
+        </div>
+    }
+
+    <!-- Other Heritage Locations: cac dia diem di san / trung tam khac gan voi to chuc -->
+    @if (otherLocations.Count > 0)
+    {
+        <hr class="my-5" />
+        <div class="mb-4">
+            <span class="ht-eyebrow mb-1">Không gian &amp; Địa điểm liên kết</span>
+            <h2 class="ht-section-title mb-1">Other Heritage Locations</h2>
+            <p class="text-secondary small mb-0">Các văn phòng, trung tâm trưng bày và điểm kết nối cộng đồng gắn với HeritageTrail.</p>
+        </div>
+        <div class="row row-cols-1 row-cols-md-2 g-4">
+            @foreach (var loc in otherLocations)
+            {
+                <div class="col">
+                    <article class="bg-white border rounded-3 shadow-sm overflow-hidden h-100 d-flex flex-column flex-sm-row">
+                        @if (!string.IsNullOrWhiteSpace(loc.ImageUrl))
+                        {
+                            <img src="@loc.ImageUrl" alt="@loc.Name" style="width: 170px; min-height: 150px; object-fit: cover;" class="flex-shrink-0" loading="lazy" />
+                        }
+                        <div class="p-3 p-md-4 d-flex flex-column justify-content-center">
+                            <h3 class="h5 mb-1">@loc.Name</h3>
+                            @if (!string.IsNullOrWhiteSpace(loc.Address))
+                            {
+                                <p class="small text-secondary mb-2"><i class="bi bi-geo-alt me-1" aria-hidden="true"></i>@loc.Address</p>
+                            }
+                            <p class="small mb-0 text-body">@loc.Description</p>
+                        </div>
+                    </article>
+                </div>
+            }
+        </div>
+    }
+</section>

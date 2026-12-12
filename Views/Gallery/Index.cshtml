@@ -1,0 +1,49 @@
+@model IEnumerable<GalleryImage>
+@{
+    ViewData["Title"] = "Gallery";
+}
+<!-- Trang thu vien hinh anh di san & hoat dong (Bootstrap 5) -->
+<section class="page-banner">
+    <div class="container">
+        <span class="ht-eyebrow mb-2">Khoảnh khắc di sản</span>
+        <h1 class="ht-section-title mb-2">Thư viện hình ảnh (Gallery)</h1>
+        <p class="mb-0 text-secondary">Bộ sưu tập @Model.Count() hình ảnh tư liệu về các công trình di sản và chương trình văn hoá.</p>
+    </div>
+</section>
+
+<section class="container py-4 py-md-5">
+    @if (Model.Any())
+    {
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+            @foreach (var item in Model)
+            {
+                <div class="col">
+                    <figure class="ht-site-card h-100 d-flex flex-column m-0">
+                        <div style="height: 220px; overflow: hidden;">
+                            <img src="@item.ImageUrl" alt="@item.Title" class="w-100 h-100" style="object-fit: cover;" loading="lazy" />
+                        </div>
+                        <figcaption class="p-3 d-flex flex-column flex-grow-1">
+                            <h2 class="h6 fw-bold mb-1" style="font-family: var(--ht-font-sans);">@item.Title</h2>
+                            @if (!string.IsNullOrWhiteSpace(item.Description))
+                            {
+                                <p class="small text-secondary mb-2 flex-grow-1">@item.Description</p>
+                            }
+                            @if (item.HeritageSite is not null)
+                            {
+                                <a asp-controller="HeritageSites" asp-action="Details" asp-route-id="@item.HeritageSite.Id" class="small fw-semibold text-decoration-none">
+                                    <i class="bi bi-geo-alt me-1" aria-hidden="true"></i>@item.HeritageSite.Name
+                                </a>
+                            }
+                        </figcaption>
+                    </figure>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="bg-white border rounded-3 p-5 text-center text-secondary">
+            Chưa có hình ảnh nào trong thư viện.
+        </div>
+    }
+</section>

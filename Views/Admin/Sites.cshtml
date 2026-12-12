@@ -1,0 +1,83 @@
+@model IEnumerable<HeritageSite>
+@{
+    ViewData["Title"] = "Quản lý di sản";
+}
+<!-- Trang quan ly danh sach di san trong khu vuc Admin (ho tro Sua va Soft Delete) -->
+<section class="container py-4 py-md-5">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+        <div>
+            <span class="ht-eyebrow mb-1">Admin · Quản lý nội dung</span>
+            <h1 class="ht-section-title mb-0">Quản lý Di sản</h1>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-ht-outline btn-sm" asp-action="Index"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Dashboard</a>
+            <a class="btn btn-ht-outline btn-sm" asp-action="OtherLocations"><i class="bi bi-geo-alt me-1" aria-hidden="true"></i>Other Locations</a>
+            <a class="btn btn-ht-primary btn-sm" asp-action="CreateSite"><i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Thêm di sản</a>
+        </div>
+    </div>
+
+    @if (TempData["Success"] is string msg)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @msg
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button>
+        </div>
+    }
+
+    <div class="bg-white border rounded-3 shadow-sm overflow-hidden">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Tên di sản</th>
+                        <th>Danh mục</th>
+                        <th>Địa điểm</th>
+                        <th>Trạng thái</th>
+                        <th class="text-end">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var site in Model)
+                    {
+                        <tr>
+                            <td class="fw-semibold">
+                                <a asp-controller="HeritageSites" asp-action="Details" asp-route-id="@site.Id" class="text-decoration-none">@site.Name</a>
+                                @if (site.IsFeatured)
+                                {
+                                    <span class="badge bg-warning-subtle text-warning-emphasis ms-1">Nổi bật</span>
+                                }
+                            </td>
+                            <td><span class="ht-badge-category">@(site.Category?.Name ?? "—")</span></td>
+                            <td class="text-secondary small">@site.Location</td>
+                            <td>
+                                @if (site.IsPublished)
+                                {
+                                    <span class="badge text-bg-success">Published</span>
+                                }
+                                else
+                                {
+                                    <span class="badge text-bg-secondary">Draft</span>
+                                }
+                            </td>
+                            <td class="text-end">
+                                <div class="d-inline-flex gap-2">
+                                    <a class="btn btn-sm btn-ht-outline" asp-action="EditSite" asp-route-id="@site.Id">Sửa</a>
+                                    <form asp-action="DeleteSite" method="post" class="m-0" onsubmit="return confirm('Ẩn (soft delete) di sản này?')">
+                                        <input type="hidden" name="id" value="@site.Id" />
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">Xoá</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center text-secondary py-4">Chưa có di sản nào.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>

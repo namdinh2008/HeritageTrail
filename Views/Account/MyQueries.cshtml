@@ -1,0 +1,67 @@
+@model IEnumerable<ContactQuery>
+@{
+    ViewData["Title"] = "My Queries";
+}
+<!-- Trang My Queries: hien thi tat ca cau hoi user da gui va phan hoi chinh thuc tu Admin (FR-09) -->
+<section class="container py-5" style="max-width: 900px;">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+        <div>
+            <span class="ht-eyebrow mb-1">Hỗ trợ &amp; Trao đổi</span>
+            <h1 class="ht-section-title mb-0">Câu hỏi của tôi (My Queries)</h1>
+        </div>
+        <div class="d-flex gap-2">
+            <a class="btn btn-ht-outline btn-sm" asp-action="Profile">Hồ sơ</a>
+            <a class="btn btn-ht-primary btn-sm" asp-controller="About" asp-action="Contact">
+                <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Gửi câu hỏi mới
+            </a>
+        </div>
+    </div>
+
+    @if (Model.Any())
+    {
+        <div class="d-flex flex-column gap-3">
+            @foreach (var q in Model)
+            {
+                <article class="bg-white border rounded-3 shadow-sm p-4">
+                    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+                        <div>
+                            <h2 class="h5 mb-1">@q.Subject</h2>
+                            <div class="small text-secondary">
+                                Gửi lúc @q.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm")
+                            </div>
+                        </div>
+                        <span class="badge @(q.Status == QueryStatus.Replied ? "text-bg-success" : "text-bg-warning")">
+                            @(q.Status == QueryStatus.Replied ? "Đã phản hồi" : "Đang chờ trả lời")
+                        </span>
+                    </div>
+
+                    <p class="mb-3" style="white-space: pre-line;">@q.Message</p>
+
+                    @if (!string.IsNullOrWhiteSpace(q.ReplyContent))
+                    {
+                        <div class="p-3 rounded-3 border-start border-4" style="background-color: var(--ht-accent-tint); border-color: var(--ht-accent) !important;">
+                            <div class="small fw-semibold mb-1" style="color: var(--ht-accent-hover);">
+                                <i class="bi bi-reply-fill me-1" aria-hidden="true"></i>
+                                Phản hồi từ @(q.RepliedBy ?? "Quản trị viên")
+                                @if (q.RepliedAt.HasValue)
+                                {
+                                    <span class="fw-normal text-secondary ms-1">· @q.RepliedAt.Value.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</span>
+                                }
+                            </div>
+                            <p class="small mb-0" style="white-space: pre-line;">@q.ReplyContent</p>
+                        </div>
+                    }
+                </article>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="bg-white border rounded-3 p-5 text-center">
+            <i class="bi bi-chat-square-dots fs-1 text-secondary mb-2 d-block" aria-hidden="true"></i>
+            <p class="fw-semibold mb-1">Bạn chưa gửi câu hỏi nào.</p>
+            <p class="small text-secondary mb-3">Hãy gửi câu hỏi về di sản hoặc chương trình để ban quản trị giải đáp.</p>
+            <a class="btn btn-ht-primary btn-sm" asp-controller="About" asp-action="Contact">Gửi câu hỏi ngay</a>
+        </div>
+    }
+</section>

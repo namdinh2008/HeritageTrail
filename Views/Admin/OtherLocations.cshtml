@@ -1,0 +1,117 @@
+@model IEnumerable<OtherLocation>
+@{
+    ViewData["Title"] = "Quản lý Other Heritage Locations";
+}
+<!-- Trang Admin quan ly cac dia diem di san / trung tam khac gan voi to chuc -->
+<section class="container py-4 py-md-5">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+        <div>
+            <span class="ht-eyebrow mb-1">Admin · Địa điểm liên kết</span>
+            <h1 class="ht-section-title mb-0">Other Heritage Locations</h1>
+        </div>
+        <div class="d-flex gap-2">
+            <a class="btn btn-ht-outline btn-sm" asp-action="Index"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Dashboard</a>
+            <a class="btn btn-ht-outline btn-sm" asp-action="Sites">Quản lý Di sản</a>
+        </div>
+    </div>
+
+    @if (TempData["Success"] is string ok)
+    {
+        <div class="alert alert-success">@ok</div>
+    }
+    @if (TempData["Error"] is string err)
+    {
+        <div class="alert alert-danger">@err</div>
+    }
+
+    <div class="row g-4">
+        <!-- Form them dia diem moi -->
+        <div class="col-lg-4">
+            <div class="bg-white border rounded-3 shadow-sm p-4">
+                <h2 class="h5 mb-3">Thêm địa điểm mới</h2>
+                <form asp-action="CreateOtherLocation" method="post" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold small">Tên địa điểm *</label>
+                        <input name="Name" class="form-control" required maxlength="180" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold small">Địa chỉ</label>
+                        <input name="Address" class="form-control" maxlength="300" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold small">Mô tả</label>
+                        <textarea name="Description" class="form-control" rows="3" maxlength="1000"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold small">Tải ảnh lên (JPG/PNG/WEBP, &le; 5MB)</label>
+                        <input type="file" name="imageFile" accept=".jpg,.jpeg,.png,.webp" class="form-control" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold small">Hoặc nhập URL ảnh</label>
+                        <input name="ImageUrl" class="form-control" placeholder="https://..." />
+                    </div>
+                    <button type="submit" class="btn btn-ht-primary w-100">Thêm địa điểm</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Danh sach dia diem hien co -->
+        <div class="col-lg-8">
+            <div class="bg-white border rounded-3 shadow-sm overflow-hidden">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Địa điểm</th>
+                                <th>Địa chỉ</th>
+                                <th>Trạng thái</th>
+                                <th class="text-end">Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var loc in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2">
+                                            @if (!string.IsNullOrWhiteSpace(loc.ImageUrl))
+                                            {
+                                                <img src="@loc.ImageUrl" alt="@loc.Name" style="width: 48px; height: 36px; object-fit: cover; border-radius: 6px;" />
+                                            }
+                                            <div>
+                                                <div class="fw-semibold">@loc.Name</div>
+                                                <div class="small text-secondary">@loc.Description</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="small text-secondary">@(loc.Address ?? "—")</td>
+                                    <td>
+                                        <span class="badge @(loc.IsActive ? "text-bg-success" : "text-bg-secondary")">
+                                            @(loc.IsActive ? "Hiển thị" : "Ẩn")
+                                        </span>
+                                    </td>
+                                    <td class="text-end">
+                                        <div class="d-inline-flex gap-1">
+                                            <form asp-action="ToggleOtherLocation" method="post" class="m-0">
+                                                <input type="hidden" name="id" value="@loc.Id" />
+                                                <button type="submit" class="btn btn-sm btn-ht-outline">@(loc.IsActive ? "Ẩn" : "Hiện")</button>
+                                            </form>
+                                            <form asp-action="DeleteOtherLocation" method="post" class="m-0" onsubmit="return confirm('Xoá địa điểm này?')">
+                                                <input type="hidden" name="id" value="@loc.Id" />
+                                                <button type="submit" class="btn btn-sm btn-outline-danger">Xoá</button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                            @if (!Model.Any())
+                            {
+                                <tr><td colspan="4" class="text-center text-secondary py-4">Chưa có Other Heritage Location nào.</td></tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
