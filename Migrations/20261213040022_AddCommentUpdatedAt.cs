@@ -11,19 +11,17 @@ namespace HeritageTrail.Migrations
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.AddColumn<DateTime>(
-                name: "UpdatedAt",
-                table: "Comments",
-                type: "datetime2",
-                nullable: true);
+            migrationBuilder.Sql(
+                "IF COL_LENGTH(N'dbo.Comments', N'UpdatedAt') IS NULL " +
+                "ALTER TABLE [dbo].[Comments] ADD [UpdatedAt] datetime2 NULL;");
         }
 
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.DropColumn(
-                name: "UpdatedAt",
-                table: "Comments");
+            migrationBuilder.Sql(
+                "IF COL_LENGTH(N'dbo.Comments', N'UpdatedAt') IS NOT NULL " +
+                "ALTER TABLE [dbo].[Comments] DROP COLUMN [UpdatedAt];");
         }
     }
 }
