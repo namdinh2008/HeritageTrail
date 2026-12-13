@@ -18,7 +18,7 @@ public class HeritageSitesController(ApplicationDbContext db, IEmailService emai
         if (page < 1) page = 1;
 
         var query = db.HeritageSites.Include(x => x.Category)
-            .Where(x => x.IsPublished && !x.IsDeleted);
+            .Where(x => x.IsPublished && !x.IsDeleted && x.Category != null && x.Category.IsActive);
         if (!string.IsNullOrWhiteSpace(search))
             query = query.Where(x => x.Name.Contains(search) || x.ShortDescription.Contains(search) || x.Location.Contains(search));
         if (categoryId.HasValue) query = query.Where(x => x.CategoryId == categoryId);
@@ -50,7 +50,8 @@ public class HeritageSitesController(ApplicationDbContext db, IEmailService emai
             .Include(x => x.Images)
             .Include(x => x.Comments).ThenInclude(x => x.User)
             .Include(x => x.RelatedSiteLinks).ThenInclude(r => r.RelatedSite).ThenInclude(rs => rs!.Category)
-            .FirstOrDefaultAsync(x => x.Id == id && x.IsPublished && !x.IsDeleted);
+            .FirstOrDefaultAsync(x => x.Id == id && x.IsPublished && !x.IsDeleted
+                && x.Category != null && x.Category.IsActive);
         return site is null ? NotFound() : View(site);
     }
 
@@ -69,6 +70,27 @@ public class HeritageSitesController(ApplicationDbContext db, IEmailService emai
         });
         await db.SaveChangesAsync();
         return RedirectToAction(nameof(Details), new { id = heritageSiteId });
+    }
+
+    [Authorize]
+    [HttpPost, ValidateAntiForgeryToken]
+    public async Task<IActionResult> EditComment(int id, string content)
+    {
+        var comment = await db.Comments.FindAsync(id);
+        if (comment is null) return NotFound();
+
+        var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+        if (!User.IsInRole("Admin") && comment.UserId != userId) return Forbid();
+        if (string.IsNullOrWhiteSpace(content) || content.Length > 1000)
+        {
+            TempData["CommentError"] = "Nội dung bình luận không được để trống và không quá 1000 ký tự.";
+            return RedirectToAction(nameof(Details), new { id = comment.HeritageSiteId });
+        }
+
+        comment.Content = content.Trim();
+        comment.UpdatedAt = DateTime.UtcNow;
+        await db.SaveChangesAsync();
+        return RedirectToAction(nameof(Details), new { id = comment.HeritageSiteId });
     }
 
     [Authorize]

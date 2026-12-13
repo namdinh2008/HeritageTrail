@@ -260,6 +260,9 @@ namespace HeritageTrail.Migrations
                     b.Property<int>("HeritageSiteId")
                         .HasColumnType("int");
 
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("UserId")
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
