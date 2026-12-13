@@ -40,6 +40,9 @@ public class AdminController(ApplicationDbContext db, IImageStorageService image
     [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> CreateSite(HeritageSite model, int[]? relatedSiteIds, IFormFile? imageFile)
     {
+        if (model.Latitude.HasValue != model.Longitude.HasValue)
+            ModelState.AddModelError(nameof(model.Latitude), "Vui lòng nhập cả vĩ độ và kinh độ.");
+
         // Neu khong nhap Description rieng thi tu dong ghep tu Lich su + Kien truc de bao toan rang buoc Required
         if (string.IsNullOrWhiteSpace(model.Description))
         {
@@ -102,6 +105,9 @@ public class AdminController(ApplicationDbContext db, IImageStorageService image
         var existing = await db.HeritageSites.FirstOrDefaultAsync(x => x.Id == id && !x.IsDeleted);
         if (existing is null) return NotFound();
 
+        if (model.Latitude.HasValue != model.Longitude.HasValue)
+            ModelState.AddModelError(nameof(model.Latitude), "Vui lòng nhập cả vĩ độ và kinh độ.");
+
         if (string.IsNullOrWhiteSpace(model.Description))
         {
             model.Description = string.Join("\n\n", new[] { model.HistoricalBackground, model.ArchitectureSignificance }
@@ -138,6 +144,8 @@ public class AdminController(ApplicationDbContext db, IImageStorageService image
         existing.Location = model.Location;
         existing.Address = model.Address;
         existing.GoogleMapsUrl = model.GoogleMapsUrl;
+        existing.Latitude = model.Latitude;
+        existing.Longitude = model.Longitude;
         existing.IsFeatured = model.IsFeatured;
         existing.IsPublished = model.IsPublished;
         if (!string.IsNullOrWhiteSpace(model.MainImageUrl))
@@ -454,7 +462,7 @@ public class AdminController(ApplicationDbContext db, IImageStorageService image
     [HttpGet]
     public async Task<IActionResult> About()
     {
-        var content = await db.AboutContents.FirstOrDefaultAsync();
+        var content = await db.AboutContents.OrderBy(x => x.Id).FirstOrDefaultAsync();
         return View(content ?? new AboutContent());
     }
 
@@ -462,7 +470,7 @@ public class AdminController(ApplicationDbContext db, IImageStorageService image
     public async Task<IActionResult> About(AboutContent model)
     {
         if (!ModelState.IsValid) return View(model);
-        var existing = await db.AboutContents.FirstOrDefaultAsync();
+        var existing = await db.AboutContents.OrderBy(x => x.Id).FirstOrDefaultAsync();
         if (existing is null) db.AboutContents.Add(model);
         else
         {

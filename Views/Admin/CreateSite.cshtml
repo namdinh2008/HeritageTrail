@@ -77,6 +77,17 @@
                 <input asp-for="GoogleMapsUrl" class="form-control" placeholder="https://maps.google.com/..." />
             </div>
 
+            <div class="col-md-6">
+                <label asp-for="Latitude" class="form-label fw-semibold">Vĩ độ (Latitude)</label>
+                <input asp-for="Latitude" type="number" step="any" min="-90" max="90" class="form-control" placeholder="Ví dụ: 21.0285" />
+                <span asp-validation-for="Latitude" class="text-danger small"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Longitude" class="form-label fw-semibold">Kinh độ (Longitude)</label>
+                <input asp-for="Longitude" type="number" step="any" min="-180" max="180" class="form-control" placeholder="Ví dụ: 105.8542" />
+                <span asp-validation-for="Longitude" class="text-danger small"></span>
+            </div>
+
             @if (allSites.Count > 0)
             {
                 <div class="col-12">

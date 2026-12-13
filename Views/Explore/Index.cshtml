@@ -5,6 +5,8 @@
     int currentPage = ViewBag.CurrentPage is int cp ? cp : 1;
     int totalPages = ViewBag.TotalPages is int tp ? tp : 1;
     int totalCount = ViewBag.TotalCount is int tc ? tc : Model.Count();
+    int mappedSiteCount = ViewBag.MapSiteCount is int mc ? mc : 0;
+    var mapSitesJson = ViewBag.MapSitesJson as string ?? "[]";
 }
 <!-- Trang Explore: tim kiem theo tu khoa, danh muc, khu vuc + phan trang Bootstrap 5 -->
 <section class="page-banner">
@@ -51,10 +53,11 @@
                     <h2 class="h4 mb-2">Không gian địa lý di sản</h2>
                     <p class="small text-secondary mb-3">Tìm thấy <strong class="text-dark">@totalCount</strong> điểm di sản phù hợp với bộ lọc hiện tại.</p>
                 </div>
-                <div class="map-preview flex-grow-1 my-2">
-                    <i class="bi bi-geo-alt-fill fs-1 text-primary" aria-hidden="true"></i>
-                    <strong>Bản đồ Explore HeritageTrail</strong>
-                    <small class="text-secondary">Hiển thị phân bố các di sản tại Việt Nam, Ấn Độ và khu vực châu Á. Nhấn vào từng di sản bên cạnh để xem hồ sơ chi tiết và liên kết Google Maps.</small>
+                <div id="explore-map" class="explore-map flex-grow-1 my-2" role="application" aria-label="Bản đồ tương tác các di sản"></div>
+                <script type="application/json" id="explore-map-points">@Html.Raw(mapSitesJson)</script>
+                <div class="d-flex justify-content-between align-items-center gap-2 small text-secondary mt-2">
+                    <span>@mappedSiteCount / @totalCount địa điểm có tọa độ</span>
+                    <span>© OpenStreetMap</span>
                 </div>
             </div>
         </div>
@@ -123,3 +126,12 @@
         </div>
     </div>
 </section>
+
+@section Styles {
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
+}
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="~/js/explore-map.js" asp-append-version="true"></script>
+}

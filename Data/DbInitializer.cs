@@ -67,20 +67,60 @@ public static class DbInitializer
         // 2. Dam bao du 6 danh muc bat buoc theo AGENTS.md: Forts, Palaces, Museums, Temples, Monuments, Others
         var requiredCategories = new (string Name, string Desc)[]
         {
-            ("Forts", "Pháo đài và thành lũy lịch sử"),
-            ("Palaces", "Cung điện và hoàng thành"),
-            ("Museums", "Bảo tàng lưu giữ hiện vật di sản"),
-            ("Temples", "Đền, chùa và công trình tín ngưỡng"),
-            ("Monuments", "Di tích và quần thể kiến trúc"),
-            ("Others", "Các địa điểm lịch sử, văn hoá khác")
+            ("Forts", "Historic forts and defensive structures."),
+            ("Palaces", "Royal residences and palace complexes."),
+            ("Museums", "Museums preserving heritage artifacts."),
+            ("Temples", "Temples, shrines, and religious heritage sites."),
+            ("Monuments", "Historic landmarks and architectural ensembles."),
+            ("Others", "Other cultural and natural heritage places.")
         };
 
         foreach (var (name, desc) in requiredCategories)
         {
-            if (!await db.Categories.AnyAsync(c => c.Name == name))
+            var category = await db.Categories.FirstOrDefaultAsync(c => c.Name == name);
+            if (category is null)
             {
                 db.Categories.Add(new Category { Name = name, Description = desc, IsActive = true });
             }
+            else if (category.Description != desc)
+            {
+                category.Description = desc;
+            }
+        }
+        await db.SaveChangesAsync();
+
+        var legacyCategoryMappings = new Dictionary<string, string>
+        {
+            ["Di sản văn hoá"] = "Monuments",
+            ["Di sản thiên nhiên"] = "Others",
+            ["Di sản hỗn hợp"] = "Others"
+        };
+
+        foreach (var (legacyName, replacementName) in legacyCategoryMappings)
+        {
+            var legacyCategory = await db.Categories.FirstOrDefaultAsync(c => c.Name == legacyName);
+            var replacementCategory = await db.Categories.FirstOrDefaultAsync(c => c.Name == replacementName);
+            if (legacyCategory is null || replacementCategory is null) continue;
+
+            var legacySites = await db.HeritageSites
+                .Where(site => site.CategoryId == legacyCategory.Id)
+                .ToListAsync();
+            foreach (var site in legacySites)
+                site.CategoryId = replacementCategory.Id;
+
+            var legacyEvents = await db.Events
+                .Where(item => item.CategoryId == legacyCategory.Id)
+                .ToListAsync();
+            foreach (var item in legacyEvents)
+                item.CategoryId = replacementCategory.Id;
+
+            var categoryHistory = await db.CategoryActivityHistories
+                .Where(history => history.CategoryId == legacyCategory.Id)
+                .ToListAsync();
+            foreach (var history in categoryHistory)
+                history.CategoryId = replacementCategory.Id;
+
+            db.Categories.Remove(legacyCategory);
         }
         await db.SaveChangesAsync();
 
@@ -191,6 +231,30 @@ public static class DbInitializer
                 "https://images.unsplash.com/photo-1573270689103-d7a4e42b609a?auto=format&fit=crop&w=1000&q=80", false)
         };
 
+        var seededCoordinates = new Dictionary<string, (double Latitude, double Longitude)>
+        {
+            ["Red Fort (Lal Qila)"] = (28.6562, 77.2410),
+            ["Amer Fort"] = (26.9855, 75.8513),
+            ["Thành Nhà Hồ"] = (20.0733, 105.6043),
+            ["Agra Fort"] = (27.1795, 78.0211),
+            ["Hoàng thành Huế"] = (16.4698, 107.5786),
+            ["Mysore Palace"] = (12.3052, 76.6552),
+            ["Hoàng thành Thăng Long"] = (21.0368, 105.8416),
+            ["Hawa Mahal"] = (26.9239, 75.8267),
+            ["National Museum, New Delhi"] = (28.6118, 77.2195),
+            ["Bảo tàng Lịch sử Quốc gia"] = (21.0245, 105.8412),
+            ["Bảo tàng Điêu khắc Chăm"] = (16.0605, 108.2237),
+            ["Văn Miếu - Quốc Tử Giám"] = (21.0270, 105.8354),
+            ["Thánh địa Mỹ Sơn"] = (15.7651, 108.1238),
+            ["Meenakshi Amman Temple"] = (9.9195, 78.1193),
+            ["Konark Sun Temple"] = (19.8876, 86.0945),
+            ["Taj Mahal"] = (27.1751, 78.0421),
+            ["Hampi"] = (15.3350, 76.4600),
+            ["Angkor Wat"] = (13.4125, 103.8670),
+            ["Phố cổ Hội An"] = (15.8801, 108.3380),
+            ["Quần thể Tràng An"] = (20.2506, 105.9745)
+        };
+
         foreach (var s in seedSites)
         {
             if (!await db.HeritageSites.AnyAsync(x => x.Name == s.Name))
@@ -210,6 +274,17 @@ public static class DbInitializer
                     IsDeleted = false
                 });
             }
+        }
+        await db.SaveChangesAsync();
+
+        var sitesWithoutCoordinates = await db.HeritageSites
+            .Where(site => !site.IsDeleted && (!site.Latitude.HasValue || !site.Longitude.HasValue))
+            .ToListAsync();
+        foreach (var site in sitesWithoutCoordinates)
+        {
+            if (!seededCoordinates.TryGetValue(site.Name, out var coordinates)) continue;
+            site.Latitude = coordinates.Latitude;
+            site.Longitude = coordinates.Longitude;
         }
         await db.SaveChangesAsync();
 
