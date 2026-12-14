@@ -21,6 +21,7 @@
 
     <!-- HeritageTrail Design System Stylesheet -->
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
 </head>
 <body>
     <!-- Skip-to-content link for keyboard accessibility -->

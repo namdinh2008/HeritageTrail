@@ -5,6 +5,8 @@
     int currentPage = ViewBag.CurrentPage is int cp ? cp : 1;
     int totalPages = ViewBag.TotalPages is int tp ? tp : 1;
     int totalCount = ViewBag.TotalCount is int tc ? tc : Model.Count();
+    int mappedSiteCount = ViewBag.MapSiteCount is int mc ? mc : 0;
+    var mapSitesJson = ViewBag.MapSitesJson as string ?? "[]";
 }
 <!-- Explore Page: multi-criteria search (keyword, category, location) + interactive Leaflet map + pagination -->
 <section class="page-banner">
@@ -51,10 +53,12 @@
                     <h2 class="h4 mb-2">Geographic Overview</h2>
                     <p class="small text-secondary mb-3">Found <strong class="text-dark">@totalCount</strong> heritage sites matching your current filter.</p>
                 </div>
-                <div id="exploreMap" class="rounded-3 border flex-grow-1 my-2" style="min-height: 380px; width: 100%; z-index: 1;" aria-label="Interactive map of heritage sites"></div>
-                <p class="small text-secondary mb-0 mt-2">
-                    <i class="bi bi-info-circle me-1" aria-hidden="true"></i>Click any marker on the map to preview the site and open its full profile.
-                </p>
+                <div id="explore-map" class="explore-map rounded-3 border flex-grow-1 my-2" style="min-height: 380px; width: 100%; z-index: 1;" role="application" aria-label="Interactive map of heritage sites"></div>
+                <script type="application/json" id="explore-map-points">@Html.Raw(mapSitesJson)</script>
+                <div class="d-flex justify-content-between align-items-center gap-2 small text-secondary mt-2">
+                    <span><i class="bi bi-info-circle me-1" aria-hidden="true"></i>@mappedSiteCount / @totalCount mapped sites</span>
+                    <span>&copy; OpenStreetMap</span>
+                </div>
             </div>
         </div>
 
@@ -123,71 +127,11 @@
     </div>
 </section>
 
+@section Styles {
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
+}
+
 @section Scripts {
-    <!-- Interactive Leaflet 1.9.4 + OpenStreetMap map -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script>
-        (function () {
-            var mapEl = document.getElementById('exploreMap');
-            if (!mapEl || typeof L === 'undefined') return;
-
-            var map = L.map('exploreMap').setView([18.5, 95.0], 4);
-            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                maxZoom: 18,
-                attribution: '&copy; OpenStreetMap contributors'
-            }).addTo(map);
-
-            // Maps location keywords to geographic coordinates for interactive map markers
-            var knownCoords = [
-                { key: 'hanoi', coords: [21.0285, 105.8542] },
-                { key: 'hue', coords: [16.4698, 107.5784] },
-                { key: 'hoi an', coords: [15.8801, 108.3380] },
-                { key: 'my son', coords: [15.7644, 108.1243] },
-                { key: 'quang nam', coords: [15.8801, 108.3380] },
-                { key: 'da nang', coords: [16.0608, 108.2236] },
-                { key: 'ninh binh', coords: [20.2506, 105.9745] },
-                { key: 'thanh hoa', coords: [20.0778, 105.6048] },
-                { key: 'delhi', coords: [28.6562, 77.2410] },
-                { key: 'jaipur', coords: [26.9855, 75.8513] },
-                { key: 'agra', coords: [27.1751, 78.0421] },
-                { key: 'mysuru', coords: [12.3052, 76.6552] },
-                { key: 'madurai', coords: [9.9195, 78.1193] },
-                { key: 'odisha', coords: [19.8876, 86.0945] },
-                { key: 'karnataka', coords: [15.3350, 76.4600] },
-                { key: 'siem reap', coords: [13.4125, 103.8670] }
-            ];
-
-            function resolveCoords(name, location, idx) {
-                var hay = ((name || '') + ' ' + (location || '')).toLowerCase();
-                for (var i = 0; i < knownCoords.length; i++) {
-                    if (hay.indexOf(knownCoords[i].key) !== -1) {
-                        var jitter = (idx % 5) * 0.015;
-                        return [knownCoords[i].coords[0] + jitter, knownCoords[i].coords[1] + jitter];
-                    }
-                }
-                return [16.05 + (idx * 0.2), 106.0 + (idx * 0.2)];
-            }
-
-            var sites = [
-                @foreach (var s in Model)
-                {
-                    <text>{ id: @s.Id, name: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(s.Name)), location: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(s.Location ?? "")) },</text>
-                }
-            ];
-
-            var bounds = [];
-            sites.forEach(function (s, idx) {
-                var pos = resolveCoords(s.name, s.location, idx);
-                bounds.push(pos);
-                L.marker(pos)
-                    .addTo(map)
-                    .bindPopup('<strong>' + s.name + '</strong><br/>' + s.location + '<br/><a href="/HeritageSites/Details/' + s.id + '">View Profile &rarr;</a>');
-            });
-
-            if (bounds.length > 0) {
-                map.fitBounds(bounds, { padding: [30, 30], maxZoom: 7 });
-            }
-        })();
-    </script>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="~/js/explore-map.js" asp-append-version="true"></script>
 }

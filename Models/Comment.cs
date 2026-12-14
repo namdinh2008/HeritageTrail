@@ -11,6 +11,8 @@ public class Comment
 
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
+    public DateTime? UpdatedAt { get; set; }
+
     public int HeritageSiteId { get; set; }
     public HeritageSite? HeritageSite { get; set; }
 

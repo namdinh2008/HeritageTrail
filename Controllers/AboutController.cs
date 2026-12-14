@@ -12,7 +12,7 @@ public class AboutController(ApplicationDbContext db) : Controller
     // Trang About us hien thi du 6 muc con theo de eProject
     public async Task<IActionResult> Index()
     {
-        var content = await db.AboutContents.FirstOrDefaultAsync();
+        var content = await db.AboutContents.OrderBy(x => x.Id).FirstOrDefaultAsync();
         return View(content ?? new AboutContent());
     }
 
@@ -20,7 +20,7 @@ public class AboutController(ApplicationDbContext db) : Controller
     [HttpGet]
     public async Task<IActionResult> Contact()
     {
-        ViewBag.About = await db.AboutContents.FirstOrDefaultAsync() ?? new AboutContent();
+        ViewBag.About = await db.AboutContents.OrderBy(x => x.Id).FirstOrDefaultAsync() ?? new AboutContent();
         var model = new ContactQuery();
         if (User.Identity?.IsAuthenticated == true)
         {
@@ -40,7 +40,7 @@ public class AboutController(ApplicationDbContext db) : Controller
     {
         if (!ModelState.IsValid)
         {
-            ViewBag.About = await db.AboutContents.FirstOrDefaultAsync() ?? new AboutContent();
+            ViewBag.About = await db.AboutContents.OrderBy(x => x.Id).FirstOrDefaultAsync() ?? new AboutContent();
             return View(model);
         }
 

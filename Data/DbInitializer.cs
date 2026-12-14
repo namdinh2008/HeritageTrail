@@ -251,6 +251,30 @@ public static class DbInitializer
                 "https://images.unsplash.com/photo-1573270689103-d7a4e42b609a?auto=format&fit=crop&w=1000&q=80", false)
         };
 
+        var seededCoordinates = new Dictionary<string, (double Latitude, double Longitude)>
+        {
+            ["Red Fort (Lal Qila)"] = (28.6562, 77.2410),
+            ["Amer Fort"] = (26.9855, 75.8513),
+            ["Ho Dynasty Citadel"] = (20.0733, 105.6043),
+            ["Agra Fort"] = (27.1795, 78.0211),
+            ["Imperial City of Hue"] = (16.4698, 107.5786),
+            ["Mysore Palace"] = (12.3052, 76.6552),
+            ["Imperial Citadel of Thang Long"] = (21.0368, 105.8416),
+            ["Hawa Mahal"] = (26.9239, 75.8267),
+            ["National Museum, New Delhi"] = (28.6118, 77.2195),
+            ["Vietnam National Museum of History"] = (21.0245, 105.8412),
+            ["Museum of Cham Sculpture"] = (16.0605, 108.2237),
+            ["Temple of Literature (Van Mieu)"] = (21.0270, 105.8354),
+            ["My Son Sanctuary"] = (15.7651, 108.1238),
+            ["Meenakshi Amman Temple"] = (9.9195, 78.1193),
+            ["Konark Sun Temple"] = (19.8876, 86.0945),
+            ["Taj Mahal"] = (27.1751, 78.0421),
+            ["Hampi"] = (15.3350, 76.4600),
+            ["Angkor Wat"] = (13.4125, 103.8670),
+            ["Hoi An Ancient Town"] = (15.8801, 108.3380),
+            ["Trang An Landscape Complex"] = (20.2506, 105.9745)
+        };
+
         foreach (var s in seedSites)
         {
             var existing = await db.HeritageSites.FirstOrDefaultAsync(x => x.Name == s.Name || x.Name == s.LegacyName);
@@ -297,6 +321,18 @@ public static class DbInitializer
             legacySite.IsPublished = false;
         }
         if (extraLegacySites.Count > 0) await db.SaveChangesAsync();
+
+        // Populate coordinates for all seeded sites missing Latitude/Longitude
+        var sitesWithoutCoordinates = await db.HeritageSites
+            .Where(site => !site.IsDeleted && (!site.Latitude.HasValue || !site.Longitude.HasValue))
+            .ToListAsync();
+        foreach (var site in sitesWithoutCoordinates)
+        {
+            if (!seededCoordinates.TryGetValue(site.Name, out var coordinates)) continue;
+            site.Latitude = coordinates.Latitude;
+            site.Longitude = coordinates.Longitude;
+        }
+        await db.SaveChangesAsync();
 
         // Seed bidirectional Related Heritage Sites links
         var allSites = await db.HeritageSites.Where(x => !x.IsDeleted && x.IsPublished).ToListAsync();
