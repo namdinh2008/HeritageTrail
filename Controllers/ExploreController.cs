@@ -48,7 +48,7 @@ public class ExploreController(ApplicationDbContext db) : Controller
             site.Latitude,
             site.Longitude,
             Url = Url.Action("Details", "HeritageSites", new { id = site.Id })
-        }));
+        }), new System.Text.Json.JsonSerializerOptions { PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase });
         ViewBag.MapSiteCount = mapPoints.Count;
 
         var items = await query.OrderBy(x => x.Name)

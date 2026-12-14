@@ -15,7 +15,8 @@ public class AccountController(
     ApplicationDbContext db) : Controller
 {
     [HttpGet]
-    public IActionResult Register() => View();
+    public IActionResult Register() =>
+        User.Identity?.IsAuthenticated == true ? RedirectToAction("Index", "Home") : View();
 
     [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> Register(RegisterViewModel model)
