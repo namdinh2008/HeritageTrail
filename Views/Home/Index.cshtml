@@ -1,5 +1,5 @@
 @{
-    ViewData["Title"] = "Trang chủ";
+    ViewData["Title"] = "Home";
     var sites = ViewBag.FeaturedSites as List<HeritageSite> ?? new();
     var events = ViewBag.FeaturedEvents as List<Event> ?? new();
     var categories = ViewBag.Categories as List<Category> ?? new();
@@ -7,55 +7,55 @@
     int totalSites = ViewBag.TotalSites is int ts ? ts : sites.Count;
     int totalEvents = ViewBag.TotalEvents is int te ? te : events.Count;
 
-    // Ham anh xa ten danh muc sang icon Bootstrap Icons va tong mau nen di san
+    // Maps each category name to its Bootstrap Icon and heritage accent tone
     (string Icon, string Tone) GetCategoryVisual(string? name)
     {
         var key = (name ?? string.Empty).Trim().ToLowerInvariant();
-        if (key.Contains("fort") || key.Contains("pháo đài") || key.Contains("thành")) return ("bi-shield-shaded", "ht-tone-forts");
-        if (key.Contains("palace") || key.Contains("cung") || key.Contains("hoàng")) return ("bi-bank", "ht-tone-palaces");
-        if (key.Contains("museum") || key.Contains("bảo tàng")) return ("bi-columns-gap", "ht-tone-museums");
-        if (key.Contains("temple") || key.Contains("đền") || key.Contains("chùa")) return ("bi-brightness-alt-high", "ht-tone-temples");
-        if (key.Contains("monument") || key.Contains("di tích") || key.Contains("kiến trúc")) return ("bi-compass", "ht-tone-monuments");
+        if (key.Contains("fort")) return ("bi-shield-shaded", "ht-tone-forts");
+        if (key.Contains("palace")) return ("bi-bank", "ht-tone-palaces");
+        if (key.Contains("museum")) return ("bi-columns-gap", "ht-tone-museums");
+        if (key.Contains("temple")) return ("bi-brightness-alt-high", "ht-tone-temples");
+        if (key.Contains("monument")) return ("bi-compass", "ht-tone-monuments");
         return ("bi-geo-alt", "ht-tone-others");
     }
 }
 
 <!-- ======================================================================
-     1. HERO BANNER: Gioi thieu HeritageTrail + Tim kiem nhanh + Thong ke
+     1. HERO BANNER: Brand storytelling + Quick search + Archive stats
      ====================================================================== -->
 <section class="ht-hero">
     <div class="ht-hero-pattern" aria-hidden="true"></div>
     <div class="container position-relative">
         <div class="row align-items-center g-4 g-lg-5">
-            <!-- Cot trai: Thong diep chinh va thanh tim kiem nhanh -->
+            <!-- Left column: Headline and quick search bar -->
             <div class="col-lg-8">
                 <span class="ht-hero-pill mb-3">
                     <i class="bi bi-compass" aria-hidden="true"></i>
-                    HeritageTrail · Khám phá · Kết nối · Gìn giữ
+                    HeritageTrail · Discover · Connect · Preserve
                 </span>
                 <h1 class="ht-hero-title mb-3">
-                    Hành trình chạm vào di sản lịch sử &amp; kiến trúc vượt thời gian
+                    Journey Through Timeless History &amp; Living Architecture
                 </h1>
                 <p class="ht-hero-subtitle mb-4">
-                    Mỗi địa danh là một câu chuyện sống động. Cùng HeritageTrail tìm hiểu chiều sâu lịch sử, giá trị kiến trúc, bối cảnh văn hoá và tham gia các chương trình bảo tồn di sản cộng đồng.
+                    Every monument tells a living story. Explore historical backgrounds, architectural significance, curated photo archives, and community conservation programmes across iconic heritage sites.
                 </p>
 
-                <!-- Thanh tim kiem nhanh gui thang den HeritageSites/Index -->
-                <form class="ht-search-card" method="get" asp-controller="HeritageSites" asp-action="Index" role="search" aria-label="Tìm kiếm di sản nhanh">
+                <!-- Quick search form submitting directly to HeritageSites/Index -->
+                <form class="ht-search-card" method="get" asp-controller="HeritageSites" asp-action="Index" role="search" aria-label="Quick heritage site search">
                     <div class="row g-2 align-items-center">
                         <div class="col-md-5">
-                            <label for="heroSearchQuery" class="visually-hidden">Từ khoá di sản</label>
+                            <label for="heroSearchQuery" class="visually-hidden">Heritage site keyword</label>
                             <div class="input-group">
                                 <span class="input-group-text bg-transparent border-end-0 text-secondary">
                                     <i class="bi bi-search" aria-hidden="true"></i>
                                 </span>
-                                <input id="heroSearchQuery" type="search" name="search" class="form-control border-start-0 ps-0" placeholder="Tìm tên di sản, địa danh..." />
+                                <input id="heroSearchQuery" type="search" name="search" class="form-control border-start-0 ps-0" placeholder="Search heritage sites, cities..." />
                             </div>
                         </div>
                         <div class="col-md-4">
-                            <label for="heroSearchCategory" class="visually-hidden">Danh mục di sản</label>
+                            <label for="heroSearchCategory" class="visually-hidden">Heritage category</label>
                             <select id="heroSearchCategory" name="categoryId" class="form-select">
-                                <option value="">Tất cả danh mục</option>
+                                <option value="">All Categories</option>
                                 @foreach (var cat in categories)
                                 {
                                     <option value="@cat.Id">@cat.Name</option>
@@ -64,45 +64,45 @@
                         </div>
                         <div class="col-md-3 d-grid">
                             <button type="submit" class="btn btn-ht-primary py-2">
-                                Khám phá <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                                Explore <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
                             </button>
                         </div>
                     </div>
                 </form>
             </div>
 
-            <!-- Cot phai: The thong ke tong quan kho di san -->
+            <!-- Right column: Heritage archive summary metrics -->
             <div class="col-lg-4">
                 <div class="ht-hero-aside">
                     <div class="d-flex align-items-center justify-content-between mb-3">
-                        <span class="text-uppercase small fw-semibold" style="letter-spacing: 0.1em; color: #FDE68A;">Hồ sơ di sản</span>
+                        <span class="text-uppercase small fw-semibold" style="letter-spacing: 0.1em; color: #FDE68A;">Heritage Archive</span>
                         <i class="bi bi-journal-bookmark fs-5" style="color: #FDE68A;" aria-hidden="true"></i>
                     </div>
                     <div class="row g-3 mb-3">
                         <div class="col-6">
                             <div class="ht-stat-number">@totalSites+</div>
-                            <div class="ht-stat-label">Di sản tiêu biểu</div>
+                            <div class="ht-stat-label">Heritage Sites</div>
                         </div>
                         <div class="col-6">
                             <div class="ht-stat-number">@(categories.Count > 0 ? categories.Count : 6)</div>
-                            <div class="ht-stat-label">Nhóm danh mục</div>
+                            <div class="ht-stat-label">Categories</div>
                         </div>
                         <div class="col-6">
                             <div class="ht-stat-number">@totalEvents</div>
-                            <div class="ht-stat-label">Sự kiện sắp tới</div>
+                            <div class="ht-stat-label">Upcoming Events</div>
                         </div>
                         <div class="col-6">
                             <div class="ht-stat-number">4</div>
-                            <div class="ht-stat-label">Chương trình</div>
+                            <div class="ht-stat-label">Programmes</div>
                         </div>
                     </div>
                     <hr class="border-light opacity-25 my-3" />
                     <div class="d-flex flex-wrap gap-2">
                         <a class="btn btn-sm btn-light fw-semibold" asp-controller="Explore" asp-action="Index">
-                            Bản đồ khám phá
+                            Explore Map
                         </a>
                         <a class="btn btn-sm btn-outline-light" asp-controller="Events" asp-action="Index">
-                            Lịch sự kiện
+                            Event Calendar
                         </a>
                     </div>
                 </div>
@@ -112,17 +112,17 @@
 </section>
 
 <!-- ======================================================================
-     2. DANH MUC DI SAN: Dai the chon nhanh theo danh muc
+     2. HERITAGE CATEGORIES: Quick-browse 6-card strip
      ====================================================================== -->
 <section class="ht-section-sm border-bottom" style="background-color: var(--ht-surface);">
     <div class="container">
         <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-2 mb-4">
             <div>
-                <span class="ht-eyebrow mb-1">Khám phá theo chủ đề</span>
-                <h2 class="ht-section-title mb-0">Danh mục Di sản</h2>
+                <span class="ht-eyebrow mb-1">Browse by Theme</span>
+                <h2 class="ht-section-title mb-0">Heritage Categories</h2>
             </div>
             <a class="text-decoration-none fw-semibold small" asp-controller="HeritageSites" asp-action="Index">
-                Mở bộ lọc đầy đủ <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                Open full filter <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
             </a>
         </div>
 
@@ -138,7 +138,7 @@
                                 <i class="bi @visual.Icon"></i>
                             </span>
                             <h3 class="h6 fw-bold mb-1" style="font-family: var(--ht-font-sans);">@cat.Name</h3>
-                            <p class="small text-secondary mb-0">@(string.IsNullOrWhiteSpace(cat.Description) ? "Khám phá các điểm di sản tiêu biểu" : cat.Description)</p>
+                            <p class="small text-secondary mb-0">@(string.IsNullOrWhiteSpace(cat.Description) ? "Explore landmark heritage sites" : cat.Description)</p>
                         </a>
                     </div>
                 }
@@ -146,12 +146,12 @@
             else
             {
                 var fallbackCats = new[] {
-                    ("Forts", "Pháo đài & thành lũy"),
-                    ("Palaces", "Cung điện & hoàng thành"),
-                    ("Museums", "Bảo tàng & hiện vật"),
-                    ("Temples", "Đền, chùa & tín ngưỡng"),
-                    ("Monuments", "Di tích & quần thể"),
-                    ("Others", "Không gian văn hoá khác")
+                    ("Forts", "Historic fortresses & citadels"),
+                    ("Palaces", "Royal palaces & courts"),
+                    ("Museums", "Museums & artifact archives"),
+                    ("Temples", "Sacred temples & sanctuaries"),
+                    ("Monuments", "Iconic monuments & memorials"),
+                    ("Others", "Cultural landscapes & towns")
                 };
                 foreach (var (name, desc) in fallbackCats)
                 {
@@ -170,17 +170,17 @@
 </section>
 
 <!-- ======================================================================
-     3. DI SAN NOI BAT: Luoi 3 cot chuan Bootstrap 5
+     3. FEATURED HERITAGE SITES: 3-column Bootstrap 5 grid
      ====================================================================== -->
 <section class="ht-section">
     <div class="container">
         <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-2 mb-4">
             <div>
-                <span class="ht-eyebrow mb-1">Tuyển chọn biên tập</span>
-                <h2 class="ht-section-title mb-0">Di sản nổi bật</h2>
+                <span class="ht-eyebrow mb-1">Curated Selection</span>
+                <h2 class="ht-section-title mb-0">Featured Heritage Sites</h2>
             </div>
             <a class="btn btn-ht-outline btn-sm align-self-start align-self-md-auto" asp-controller="HeritageSites" asp-action="Index">
-                Xem tất cả di sản <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                View all heritage sites <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
             </a>
         </div>
 
@@ -189,11 +189,10 @@
             <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
                 @foreach (var site in sites)
                 {
-                    var catName = site.Category?.Name ?? "Di sản";
+                    var catName = site.Category?.Name ?? "Heritage";
                     var visual = GetCategoryVisual(catName);
                     <div class="col">
                         <article class="ht-site-card h-100 d-flex flex-column">
-                            <!-- Khung hinh anh hoac nen kien truc khi chua co anh -->
                             <div class="ht-site-media @visual.Tone">
                                 @if (!string.IsNullOrWhiteSpace(site.MainImageUrl))
                                 {
@@ -213,7 +212,6 @@
                                 }
                             </div>
 
-                            <!-- Noi dung tom tat di san -->
                             <div class="p-4 d-flex flex-column flex-grow-1">
                                 <h3 class="ht-site-title mb-2">
                                     <a asp-controller="HeritageSites" asp-action="Details" asp-route-id="@site.Id">@site.Name</a>
@@ -227,10 +225,10 @@
                                 <p class="small text-body mb-4 ht-clamp-3 flex-grow-1">@site.ShortDescription</p>
                                 <div class="pt-3 border-top d-flex justify-content-between align-items-center">
                                     <a class="fw-semibold text-decoration-none small" asp-controller="HeritageSites" asp-action="Details" asp-route-id="@site.Id">
-                                        Xem hồ sơ di sản <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                                        View Site Profile <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
                                     </a>
                                     <span class="small text-secondary">
-                                        <i class="bi bi-book me-1" aria-hidden="true"></i>Lịch sử &amp; Kiến trúc
+                                        <i class="bi bi-book me-1" aria-hidden="true"></i>History &amp; Architecture
                                     </span>
                                 </div>
                             </div>
@@ -243,27 +241,26 @@
         {
             <div class="alert alert-light border p-4 d-flex align-items-center justify-content-between flex-wrap gap-3">
                 <div>
-                    <h3 class="h5 mb-1">Chưa có di sản nổi bật</h3>
-                    <p class="mb-0 text-secondary small">Quản trị viên có thể thêm mới và đánh dấu nổi bật trong khu vực Admin.</p>
+                    <h3 class="h5 mb-1">No Featured Heritage Sites Yet</h3>
+                    <p class="mb-0 text-secondary small">Administrators can add and feature landmark sites from the Admin dashboard.</p>
                 </div>
-                <a class="btn btn-ht-primary btn-sm" asp-controller="HeritageSites" asp-action="Index">Xem danh sách di sản</a>
+                <a class="btn btn-ht-primary btn-sm" asp-controller="HeritageSites" asp-action="Index">Browse Heritage Sites</a>
             </div>
         }
     </div>
 </section>
 
 <!-- ======================================================================
-     4. SU KIEN SAP TOI & 4 NHOM CHUONG TRINH (Our Programmes)
+     4. UPCOMING EVENTS & OUR PROGRAMMES (4 programme pillars)
      ====================================================================== -->
 <section class="ht-section ht-band-muted">
     <div class="container">
         <div class="row g-4 align-items-start">
-            <!-- Cot trai: 4 nhom chuong trinh Our Programmes -->
             <div class="col-lg-4">
                 <span class="ht-eyebrow mb-2">Our Programmes</span>
-                <h2 class="ht-section-title mb-3">Sự kiện &amp; Chương trình sắp tới</h2>
+                <h2 class="ht-section-title mb-3">Upcoming Events &amp; Programmes</h2>
                 <p class="text-secondary mb-4">
-                    HeritageTrail tổ chức các hoạt động kết nối cộng đồng nhằm lan toả tình yêu di sản, tìm hiểu kiến trúc và nâng cao ý thức bảo tồn.
+                    HeritageTrail hosts community-driven events designed to spark appreciation for historic architecture, living culture, and active preservation.
                 </p>
                 <div class="d-flex flex-wrap gap-2 mb-4">
                     <span class="ht-programme-pill"><i class="bi bi-megaphone text-primary" aria-hidden="true"></i> Heritage Awareness</span>
@@ -272,11 +269,10 @@
                     <span class="ht-programme-pill"><i class="bi bi-signpost-split text-primary" aria-hidden="true"></i> Heritage Walks</span>
                 </div>
                 <a class="btn btn-ht-primary" asp-controller="Events" asp-action="Index">
-                    Xem tất cả sự kiện <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                    View all events <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
                 </a>
             </div>
 
-            <!-- Cot phai: Danh sach su kien sap dien ra -->
             <div class="col-lg-8">
                 @if (events.Count > 0)
                 {
@@ -284,9 +280,9 @@
                         @foreach (var item in events)
                         {
                             <article class="ht-event-card d-flex flex-column flex-sm-row gap-3 align-items-sm-center">
-                                <div class="ht-date-badge" aria-label="Ngày @item.StartAt.ToString("dd/MM/yyyy")">
+                                <div class="ht-date-badge" aria-label="Date @item.StartAt.ToString("dd MMM yyyy")">
                                     <span class="ht-date-day">@item.StartAt.ToString("dd")</span>
-                                    <span class="ht-date-month">Th @item.StartAt.Month</span>
+                                    <span class="ht-date-month">@item.StartAt.ToString("MMM")</span>
                                 </div>
                                 <div class="flex-grow-1">
                                     <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
@@ -299,12 +295,12 @@
                                         {
                                             <span><i class="bi bi-geo-alt me-1" aria-hidden="true"></i>@item.Location</span>
                                         }
-                                        <span><i class="bi bi-calendar-event me-1" aria-hidden="true"></i>@item.StartAt.ToString("dd/MM/yyyy HH:mm")</span>
+                                        <span><i class="bi bi-calendar-event me-1" aria-hidden="true"></i>@item.StartAt.ToString("dd MMM yyyy, HH:mm")</span>
                                     </div>
                                 </div>
                                 <div class="flex-shrink-0">
                                     <a class="btn btn-ht-outline btn-sm" asp-controller="Events" asp-action="Details" asp-route-id="@item.Id">
-                                        Xem chi tiết
+                                        Details
                                     </a>
                                 </div>
                             </article>
@@ -315,7 +311,7 @@
                 {
                     <div class="ht-event-card text-center py-4">
                         <i class="bi bi-calendar2-week fs-2 text-secondary mb-2 d-block" aria-hidden="true"></i>
-                        <p class="mb-0 text-secondary">Hiện chưa có sự kiện sắp diễn ra. Hãy quay lại sau để cập nhật lịch trình mới nhất.</p>
+                        <p class="mb-0 text-secondary">No upcoming events scheduled at the moment. Please check back soon for new programmes.</p>
                     </div>
                 }
             </div>
@@ -324,17 +320,16 @@
 </section>
 
 <!-- ======================================================================
-     5. ABOUT US (6 MUC CON) & GALLERY SHOWCASE
+     5. ABOUT US (6 PILLARS) & GALLERY SHOWCASE
      ====================================================================== -->
 <section class="ht-section">
     <div class="container">
         <div class="row g-5 align-items-center">
-            <!-- Cot trai: Gioi thieu & 6 muc con About us -->
             <div class="col-lg-5">
                 <span class="ht-eyebrow mb-2">About HeritageTrail</span>
-                <h2 class="ht-section-title mb-3">Gìn giữ ký ức kiến trúc cho thế hệ tương lai</h2>
+                <h2 class="ht-section-title mb-3">Preserving Architectural Memory for Future Generations</h2>
                 <p class="text-secondary mb-4">
-                    HeritageTrail là nền tảng thông tin tập trung giúp người yêu lịch sử, sinh viên và du khách tiếp cận tri thức chuẩn xác về các di sản văn hoá, gửi câu hỏi nghiên cứu và tham gia hoạt động cộng đồng.
+                    HeritageTrail is a centralized resource helping students, historians, and travelers access reliable heritage profiles, submit research queries, and join community preservation initiatives.
                 </p>
 
                 <div class="row g-2 mb-4">
@@ -353,18 +348,17 @@
                 </div>
 
                 <a class="btn btn-ht-outline" asp-controller="About" asp-action="Index">
-                    Tìm hiểu về chúng tôi <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                    Learn more about us <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
                 </a>
             </div>
 
-            <!-- Cot phai: Luoi trung bay Gallery 2x2 -->
             <div class="col-lg-7">
                 <div class="d-flex justify-content-between align-items-end mb-3">
                     <div>
-                        <span class="ht-eyebrow mb-1">Thư viện hình ảnh</span>
-                        <h2 class="h4 mb-0">Gallery Di sản &amp; Hoạt động</h2>
+                        <span class="ht-eyebrow mb-1">Visual Archive</span>
+                        <h2 class="h4 mb-0">Heritage &amp; Community Gallery</h2>
                     </div>
-                    <a class="small fw-semibold text-decoration-none" asp-controller="Gallery" asp-action="Index">Xem toàn bộ Gallery</a>
+                    <a class="small fw-semibold text-decoration-none" asp-controller="Gallery" asp-action="Index">View full Gallery</a>
                 </div>
 
                 <div class="row g-3">
@@ -391,7 +385,7 @@
                     {
                         foreach (var ps in sites.Take(4))
                         {
-                            var pCat = ps.Category?.Name ?? "Di sản";
+                            var pCat = ps.Category?.Name ?? "Heritage";
                             var pVisual = GetCategoryVisual(pCat);
                             <div class="col-6">
                                 <a class="ht-gallery-tile @pVisual.Tone" asp-controller="HeritageSites" asp-action="Details" asp-route-id="@ps.Id">
@@ -419,7 +413,7 @@
 </section>
 
 <!-- ======================================================================
-     6. COMMUNITY CTA: Keu goi dang ky thanh vien (REGISTER)
+     6. COMMUNITY CTA: Member Registration Banner
      ====================================================================== -->
 <section class="pb-5">
     <div class="container">
@@ -428,22 +422,22 @@
                 <div class="col-lg-8">
                     <span class="ht-hero-pill mb-3">
                         <i class="bi bi-person-plus" aria-hidden="true"></i>
-                        Cộng đồng HeritageTrail
+                        HeritageTrail Community
                     </span>
                     <h2 class="ht-serif text-white mb-2" style="font-size: clamp(1.6rem, 3vw, 2.25rem);">
-                        Trở thành thành viên để đồng hành cùng di sản
+                        Become a Member and Champion Living Heritage
                     </h2>
                     <p class="mb-0" style="color: #D6D3D1; max-width: 60ch;">
-                        Đăng ký tài khoản miễn phí để đăng ký quan tâm các chương trình Heritage Walks, gửi câu hỏi tới ban quản trị và khám phá sâu hơn các di sản văn hoá.
+                        Create a free account to express interest in Heritage Walks, invite friends to explore monuments, and track official answers to your heritage queries.
                     </p>
                 </div>
                 <div class="col-lg-4 text-lg-end">
                     <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
                         <a class="btn btn-ht-primary btn-lg px-4" asp-controller="Account" asp-action="Register">
-                            Đăng ký ngay
+                            Register Now
                         </a>
                         <a class="btn btn-outline-light btn-lg px-4" asp-controller="Explore" asp-action="Index">
-                            Bản đồ khám phá
+                            Explore Map
                         </a>
                     </div>
                 </div>

@@ -2,12 +2,12 @@
 @{
     ViewData["Title"] = "Gallery";
 }
-<!-- Trang thu vien hinh anh di san & hoat dong (Bootstrap 5) -->
+<!-- Public Heritage Photo Gallery -->
 <section class="page-banner">
     <div class="container">
-        <span class="ht-eyebrow mb-2">Khoảnh khắc di sản</span>
-        <h1 class="ht-section-title mb-2">Thư viện hình ảnh (Gallery)</h1>
-        <p class="mb-0 text-secondary">Bộ sưu tập @Model.Count() hình ảnh tư liệu về các công trình di sản và chương trình văn hoá.</p>
+        <span class="ht-eyebrow mb-2">Archival Moments</span>
+        <h1 class="ht-section-title mb-2">Photo Gallery</h1>
+        <p class="mb-0 text-secondary">A curated collection of @Model.Count() archival photographs capturing landmark monuments and heritage programmes.</p>
     </div>
 </section>
 
@@ -43,7 +43,7 @@
     else
     {
         <div class="bg-white border rounded-3 p-5 text-center text-secondary">
-            Chưa có hình ảnh nào trong thư viện.
+            No photographs are currently available in the gallery.
         </div>
     }
 </section>

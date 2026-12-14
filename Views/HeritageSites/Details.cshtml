@@ -6,10 +6,10 @@
         .Select(r => r.RelatedSite!)
         .ToList();
 }
-<!-- Trang chi tiet di san: hien thi du 5 truong bat buoc (Site Name, Location, Historical Background, Architecture & Significance, Related Sites kem anh) -->
+<!-- Heritage Site Detail Page: displays all 5 required fields (Site Name, Location, Historical Background, Architecture & Significance, Related Sites with images) -->
 <section class="page-banner">
     <div class="container">
-        <span class="ht-eyebrow mb-2">@(Model.Category?.Name ?? "Di sản")</span>
+        <span class="ht-eyebrow mb-2">@(Model.Category?.Name ?? "Heritage")</span>
         <h1 class="ht-section-title mb-2">@Model.Name</h1>
         <p class="mb-0 text-secondary">
             <i class="bi bi-geo-alt-fill me-1 text-primary" aria-hidden="true"></i>@Model.Location
@@ -23,14 +23,14 @@
 
 <section class="container py-4 py-md-5">
     <div class="row g-4 g-lg-5">
-        <!-- Cot trai: Hinh anh, Lich su, Kien truc & Y nghia, Di san lien quan, Binh luan -->
+        <!-- Left column: Hero image, Historical Background, Architecture & Significance, Gallery, Related Sites, Comments -->
         <div class="col-lg-8">
             <img class="detail-image mb-4 shadow-sm" src="@(Model.MainImageUrl ?? "/images/placeholder.svg")" alt="@Model.Name" />
 
             <!-- 1. Historical Background -->
             <div class="bg-white border rounded-3 p-4 mb-4 shadow-sm">
-                <span class="ht-eyebrow mb-1">Historical Background</span>
-                <h2 class="h4 mb-3">Lịch sử hình thành</h2>
+                <span class="ht-eyebrow mb-1">Chronicle &amp; Origins</span>
+                <h2 class="h4 mb-3">Historical Background</h2>
                 <p class="mb-0" style="white-space: pre-line;">
                     @(!string.IsNullOrWhiteSpace(Model.HistoricalBackground) ? Model.HistoricalBackground : Model.Description)
                 </p>
@@ -38,18 +38,18 @@
 
             <!-- 2. Architecture and Significance -->
             <div class="bg-white border rounded-3 p-4 mb-4 shadow-sm">
-                <span class="ht-eyebrow mb-1">Architecture &amp; Significance</span>
-                <h2 class="h4 mb-3">Kiến trúc và Ý nghĩa</h2>
+                <span class="ht-eyebrow mb-1">Design &amp; Cultural Value</span>
+                <h2 class="h4 mb-3">Architecture and Significance</h2>
                 <p class="mb-0" style="white-space: pre-line;">
                     @(!string.IsNullOrWhiteSpace(Model.ArchitectureSignificance) ? Model.ArchitectureSignificance : Model.ShortDescription)
                 </p>
             </div>
 
-            <!-- 3. Thu vien anh cua di san (neu co) -->
+            <!-- 3. Archival Photos -->
             @if (Model.Images.Any())
             {
                 <div class="mb-4">
-                    <h2 class="h4 mb-3">Hình ảnh tư liệu</h2>
+                    <h2 class="h4 mb-3">Archival Photographs</h2>
                     <div class="row g-3">
                         @foreach (var image in Model.Images)
                         {
@@ -61,12 +61,12 @@
                 </div>
             }
 
-            <!-- 4. Di san lien quan (Related Heritage Sites kem anh) -->
+            <!-- 4. Related Heritage Sites with images -->
             @if (relatedSites.Count > 0)
             {
                 <div class="mb-4">
-                    <span class="ht-eyebrow mb-1">Khám phá mở rộng</span>
-                    <h2 class="h4 mb-3">Di sản liên quan</h2>
+                    <span class="ht-eyebrow mb-1">Continue Exploring</span>
+                    <h2 class="h4 mb-3">Related Heritage Sites</h2>
                     <div class="row row-cols-1 row-cols-md-2 g-3">
                         @foreach (var rel in relatedSites)
                         {
@@ -77,7 +77,7 @@
                                             <img src="@(rel.MainImageUrl ?? "/images/placeholder.svg")" alt="@rel.Name" class="w-100 h-100" style="object-fit: cover;" loading="lazy" />
                                         </div>
                                         <div class="p-3">
-                                            <span class="ht-badge-category mb-1 d-inline-block">@(rel.Category?.Name ?? "Di sản")</span>
+                                            <span class="ht-badge-category mb-1 d-inline-block">@(rel.Category?.Name ?? "Heritage")</span>
                                             <h3 class="h6 fw-bold text-dark mb-1">@rel.Name</h3>
                                             <p class="small text-secondary mb-0"><i class="bi bi-geo-alt me-1" aria-hidden="true"></i>@rel.Location</p>
                                         </div>
@@ -89,21 +89,21 @@
                 </div>
             }
 
-            <!-- 5. Binh luan cong dong -->
+            <!-- 5. Community Comments -->
             <div class="bg-white border rounded-3 p-4 shadow-sm">
-                <h2 class="h4 mb-3">Bình luận (@Model.Comments.Count)</h2>
+                <h2 class="h4 mb-3">Comments (@Model.Comments.Count)</h2>
                 @if (User.Identity?.IsAuthenticated == true)
                 {
                     <form asp-action="AddComment" method="post" class="mb-4">
                         <input type="hidden" name="heritageSiteId" value="@Model.Id" />
-                        <textarea name="content" class="form-control mb-2" rows="3" maxlength="1000" required placeholder="Chia sẻ cảm nhận hoặc câu hỏi của bạn về di sản này..."></textarea>
-                        <button type="submit" class="btn btn-ht-primary btn-sm">Gửi bình luận</button>
+                        <textarea name="content" class="form-control mb-2" rows="3" maxlength="1000" required placeholder="Share your impressions or historical notes about this site..."></textarea>
+                        <button type="submit" class="btn btn-ht-primary btn-sm">Post Comment</button>
                     </form>
                 }
                 else
                 {
                     <p class="small text-secondary mb-3">
-                        <a asp-controller="Account" asp-action="Login" class="fw-semibold">Đăng nhập</a> để gửi bình luận.
+                        <a asp-controller="Account" asp-action="Login" class="fw-semibold">Login</a> to post a comment.
                     </p>
                 }
 
@@ -112,14 +112,14 @@
                     <div class="comment">
                         <div class="d-flex justify-content-between align-items-center">
                             <strong>@(comment.User?.FullName ?? comment.User?.Email)</strong>
-                            <small class="text-secondary">@comment.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</small>
+                            <small class="text-secondary">@comment.CreatedAt.ToLocalTime().ToString("dd MMM yyyy, HH:mm")</small>
                         </div>
                         <p class="my-2">@comment.Content</p>
                         @if (User.IsInRole("Admin") || comment.UserId == User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value)
                         {
                             <form asp-action="DeleteComment" method="post" class="m-0">
                                 <input type="hidden" name="id" value="@comment.Id" />
-                                <button type="submit" class="btn btn-link btn-sm text-danger p-0 text-decoration-none">Xoá bình luận</button>
+                                <button type="submit" class="btn btn-link btn-sm text-danger p-0 text-decoration-none">Delete Comment</button>
                             </form>
                         }
                     </div>
@@ -127,36 +127,36 @@
             </div>
         </div>
 
-        <!-- Cot phai: Ho so tom tat, Google Maps, dieu huong quay lai -->
+        <!-- Right column: Quick Facts, Google Maps link, Invite a Friend -->
         <aside class="col-lg-4">
             <div class="bg-white border rounded-3 p-4 shadow-sm mb-4">
-                <span class="ht-badge-category mb-3 d-inline-block">@(Model.Category?.Name ?? "Di sản")</span>
-                <h3 class="h5 mb-3">Hồ sơ nhanh</h3>
+                <span class="ht-badge-category mb-3 d-inline-block">@(Model.Category?.Name ?? "Heritage")</span>
+                <h3 class="h5 mb-3">Quick Facts</h3>
                 <dl class="small mb-3">
-                    <dt class="text-secondary">Tên di sản</dt>
+                    <dt class="text-secondary">Site Name</dt>
                     <dd class="fw-semibold mb-2">@Model.Name</dd>
-                    <dt class="text-secondary">Địa điểm</dt>
+                    <dt class="text-secondary">Location</dt>
                     <dd class="mb-2">@Model.Location</dd>
-                    <dt class="text-secondary">Địa chỉ</dt>
-                    <dd class="mb-0">@(Model.Address ?? "Đang cập nhật")</dd>
+                    <dt class="text-secondary">Address</dt>
+                    <dd class="mb-0">@(Model.Address ?? "Updating")</dd>
                 </dl>
 
                 @if (!string.IsNullOrWhiteSpace(Model.GoogleMapsUrl))
                 {
                     <a class="btn btn-ht-primary w-100 mb-2" href="@Model.GoogleMapsUrl" target="_blank" rel="noopener">
-                        <i class="bi bi-map me-1" aria-hidden="true"></i>Xem trên Google Maps
+                        <i class="bi bi-map me-1" aria-hidden="true"></i>View on Google Maps
                     </a>
                 }
                 <a class="btn btn-ht-outline w-100" asp-action="Index">
-                    <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Quay lại danh sách
+                    <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Back to Heritage Sites
                 </a>
             </div>
 
-            <!-- Khung Moi ban be qua email (Invite a friend — FR-08 / UC09) -->
+            <!-- Invite a Friend via Email (FR-08 / UC09) -->
             <div class="bg-white border rounded-3 p-4 shadow-sm">
-                <span class="ht-eyebrow mb-1">Chia sẻ di sản</span>
-                <h3 class="h5 mb-2">Mời bạn bè khám phá</h3>
-                <p class="small text-secondary mb-3">Nhập 1 hoặc nhiều email (ngăn cách bằng dấu phẩy) để gửi lời mời kèm liên kết di sản này.</p>
+                <span class="ht-eyebrow mb-1">Share Heritage</span>
+                <h3 class="h5 mb-2">Invite a Friend</h3>
+                <p class="small text-secondary mb-3">Enter one or more email addresses (comma-separated) to share this heritage site with friends.</p>
 
                 @if (TempData["InviteSuccess"] is string okInvite)
                 {
@@ -172,22 +172,22 @@
                     <form asp-action="InviteFriend" method="post">
                         <input type="hidden" name="heritageSiteId" value="@Model.Id" />
                         <div class="mb-2">
-                            <label for="friendEmails" class="form-label small fw-semibold">Email bạn bè *</label>
-                            <input id="friendEmails" name="friendEmails" class="form-control form-control-sm" placeholder="ban1@email.com, ban2@email.com" required />
+                            <label for="friendEmails" class="form-label small fw-semibold">Friend Email(s) *</label>
+                            <input id="friendEmails" name="friendEmails" class="form-control form-control-sm" placeholder="friend1@email.com, friend2@email.com" required />
                         </div>
                         <div class="mb-3">
-                            <label for="inviteMessage" class="form-label small fw-semibold">Lời nhắn (tuỳ chọn)</label>
-                            <textarea id="inviteMessage" name="message" class="form-control form-control-sm" rows="2" maxlength="1000" placeholder="Cùng mình tìm hiểu địa danh này nhé!"></textarea>
+                            <label for="inviteMessage" class="form-label small fw-semibold">Personal Message (optional)</label>
+                            <textarea id="inviteMessage" name="message" class="form-control form-control-sm" rows="2" maxlength="1000" placeholder="Check out this remarkable heritage site on HeritageTrail!"></textarea>
                         </div>
                         <button type="submit" class="btn btn-ht-primary btn-sm w-100">
-                            <i class="bi bi-send me-1" aria-hidden="true"></i>Gửi lời mời
+                            <i class="bi bi-send me-1" aria-hidden="true"></i>Send Invitation
                         </button>
                     </form>
                 }
                 else
                 {
                     <a class="btn btn-ht-outline btn-sm w-100" asp-controller="Account" asp-action="Login">
-                        Đăng nhập để mời bạn bè
+                        Login to Invite a Friend
                     </a>
                 }
             </div>

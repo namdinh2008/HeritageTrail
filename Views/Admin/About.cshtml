@@ -1,13 +1,13 @@
 @model AboutContent
 @{
-    ViewData["Title"] = "Quản lý About us & Contact Us";
+    ViewData["Title"] = "Manage About us & Contact Us";
 }
-<!-- Form Admin chinh sua du 6 muc con cua About us + thong tin Contact Us (FR-13 / UC16) -->
+<!-- Admin form to edit all 6 About us sub-sections and Contact Us details (FR-13 / UC16) -->
 <section class="container py-4 py-md-5" style="max-width: 900px;">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
-            <span class="ht-eyebrow mb-1">Admin · Nội dung tĩnh</span>
-            <h1 class="ht-section-title mb-0">Chỉnh sửa About us (6 mục) &amp; Contact Us</h1>
+            <span class="ht-eyebrow mb-1">Admin · Static Pages</span>
+            <h1 class="ht-section-title mb-0">Edit About us (6 Sections) &amp; Contact Us</h1>
         </div>
         <a class="btn btn-ht-outline btn-sm" asp-action="Index"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Dashboard</a>
     </div>
@@ -21,20 +21,20 @@
         <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
         <div class="row g-3">
             <div class="col-md-6">
-                <label asp-for="Title" class="form-label fw-semibold small">Tiêu đề trang *</label>
+                <label asp-for="Title" class="form-label fw-semibold small">Page Title *</label>
                 <input asp-for="Title" class="form-control" required />
             </div>
             <div class="col-md-6">
-                <label asp-for="Vision" class="form-label fw-semibold small">Tầm nhìn (Vision) *</label>
+                <label asp-for="Vision" class="form-label fw-semibold small">Vision *</label>
                 <input asp-for="Vision" class="form-control" required />
             </div>
             <div class="col-12">
-                <label asp-for="Introduction" class="form-label fw-semibold small">Lời mở đầu (Introduction) *</label>
+                <label asp-for="Introduction" class="form-label fw-semibold small">Introduction *</label>
                 <textarea asp-for="Introduction" class="form-control" rows="2" required></textarea>
             </div>
 
             <hr class="my-2" />
-            <div class="col-12"><h2 class="h5 mb-0">6 Mục con của About us</h2></div>
+            <div class="col-12"><h2 class="h5 mb-0">6 About us Sub-Sections</h2></div>
 
             <div class="col-md-6">
                 <label asp-for="WhatWeDo" class="form-label fw-semibold small">1. What we do</label>
@@ -62,23 +62,23 @@
             </div>
 
             <hr class="my-2" />
-            <div class="col-12"><h2 class="h5 mb-0">Thông tin trang Contact Us</h2></div>
+            <div class="col-12"><h2 class="h5 mb-0">Contact Us Information</h2></div>
 
             <div class="col-md-4">
-                <label asp-for="ContactEmail" class="form-label fw-semibold small">Email liên hệ</label>
+                <label asp-for="ContactEmail" class="form-label fw-semibold small">Contact Email</label>
                 <input asp-for="ContactEmail" class="form-control" />
             </div>
             <div class="col-md-4">
-                <label asp-for="ContactPhone" class="form-label fw-semibold small">Số điện thoại</label>
+                <label asp-for="ContactPhone" class="form-label fw-semibold small">Contact Phone</label>
                 <input asp-for="ContactPhone" class="form-control" />
             </div>
             <div class="col-md-4">
-                <label asp-for="ContactAddress" class="form-label fw-semibold small">Địa chỉ</label>
+                <label asp-for="ContactAddress" class="form-label fw-semibold small">Contact Address</label>
                 <input asp-for="ContactAddress" class="form-control" />
             </div>
 
             <div class="col-12 pt-3 border-top">
-                <button type="submit" class="btn btn-ht-primary px-4">Lưu nội dung About &amp; Contact</button>
+                <button type="submit" class="btn btn-ht-primary px-4">Save About &amp; Contact Content</button>
             </div>
         </div>
     </form>

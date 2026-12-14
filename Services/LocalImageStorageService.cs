@@ -9,14 +9,14 @@ public class LocalImageStorageService(IWebHostEnvironment environment) : IImageS
     public async Task<string> SaveAsync(IFormFile file, string folder)
     {
         if (file is null || file.Length == 0)
-            throw new InvalidOperationException("File ảnh không hợp lệ hoặc bị rỗng.");
+            throw new InvalidOperationException("Invalid or empty image file.");
 
         if (file.Length > MaxFileSizeBytes)
-            throw new InvalidOperationException("Dung lượng ảnh vượt quá giới hạn tối đa 5MB.");
+            throw new InvalidOperationException("Image file size exceeds the 5MB maximum limit.");
 
         var extension = Path.GetExtension(file.FileName).ToLowerInvariant();
         if (!AllowedExtensions.Contains(extension))
-            throw new InvalidOperationException("Chỉ hỗ trợ định dạng ảnh JPG, PNG hoặc WEBP.");
+            throw new InvalidOperationException("Only JPG, PNG, and WEBP image formats are supported.");
 
         var directory = Path.Combine(environment.WebRootPath, "uploads", folder);
         Directory.CreateDirectory(directory);

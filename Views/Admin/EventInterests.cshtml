@@ -1,3 +1,41 @@
 @model HeritageTrail.Models.Event
-@{ ViewData["Title"] = "Người quan tâm"; }
-<section class="container"><h1>Người quan tâm: @Model.Name</h1><a class="btn" asp-action="EventInterestsCsv" asp-route-id="@Model.Id">Xuất CSV</a><div class="info-panel table-scroll"><table><thead><tr><th>Email</th><th>Họ tên</th><th>Ngày quan tâm</th></tr></thead><tbody>@foreach (var interest in Model.Interests) { <tr><td>@interest.User?.Email</td><td>@interest.User?.FullName</td><td>@interest.CreatedAt.ToString("dd/MM/yyyy HH:mm")</td></tr> }</tbody></table></div></section>
+@{ ViewData["Title"] = "Interested Members"; }
+<section class="container py-4 py-md-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <span class="ht-eyebrow mb-1">Admin · Event Registrations</span>
+            <h1 class="ht-section-title mb-0">Interested Members: @Model.Name</h1>
+        </div>
+        <div class="d-flex gap-2">
+            <a class="btn btn-ht-outline btn-sm" asp-action="Events"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Back</a>
+            <a class="btn btn-ht-primary btn-sm" asp-action="EventInterestsCsv" asp-route-id="@Model.Id">Export CSV</a>
+        </div>
+    </div>
+    <div class="bg-white border rounded-3 shadow-sm overflow-hidden">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Email</th>
+                        <th>Full Name</th>
+                        <th>Registered At</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var interest in Model.Interests)
+                    {
+                        <tr>
+                            <td>@interest.User?.Email</td>
+                            <td class="fw-semibold">@interest.User?.FullName</td>
+                            <td class="small text-secondary">@interest.CreatedAt.ToString("dd MMM yyyy, HH:mm")</td>
+                        </tr>
+                    }
+                    @if (!Model.Interests.Any())
+                    {
+                        <tr><td colspan="3" class="text-center text-secondary py-4">No members have expressed interest yet.</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>

@@ -17,6 +17,19 @@
   "DefaultConnection": "Server=localhost\\SQLEXPRESS;Database=HeritageTrailDb;Trusted_Connection=True;MultipleActiveResultSets=true;TrustServerCertificate=True"
   ```
 
+### Optional SMTP Email Configuration (`appsettings.json`)
+By default, `Smtp:Host` is empty and `LocalEmailService` safely logs outgoing emails (Invite a Friend & Admin Query Reply notifications). To enable real SMTP delivery (e.g., Gmail App Password or Mailtrap), fill in `appsettings.json`:
+```json
+"Smtp": {
+  "Host": "smtp.gmail.com",
+  "Port": 587,
+  "Username": "your-email@gmail.com",
+  "Password": "your-app-password",
+  "From": "noreply@heritagetrail.local",
+  "EnableSsl": true
+}
+```
+
 ---
 
 ## 2. Installation Guide

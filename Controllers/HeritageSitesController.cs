@@ -96,7 +96,7 @@ public class HeritageSitesController(ApplicationDbContext db, IEmailService emai
 
         if (string.IsNullOrWhiteSpace(friendEmails))
         {
-            TempData["InviteError"] = "Vui lòng nhập ít nhất một địa chỉ email bạn bè.";
+            TempData["InviteError"] = "Please enter at least one friend's email address.";
             return RedirectToAction(nameof(Details), new { id = heritageSiteId });
         }
 
@@ -120,7 +120,7 @@ public class HeritageSitesController(ApplicationDbContext db, IEmailService emai
 
         if (validEmails.Count == 0)
         {
-            TempData["InviteError"] = "Không có địa chỉ email hợp lệ nào được tìm thấy.";
+            TempData["InviteError"] = "No valid email addresses were found.";
             return RedirectToAction(nameof(Details), new { id = heritageSiteId });
         }
 
@@ -134,11 +134,11 @@ public class HeritageSitesController(ApplicationDbContext db, IEmailService emai
             var status = "Sent";
             try
             {
-                var subject = $"[HeritageTrail] Mời bạn khám phá di sản: {site.Name}";
-                var body = $"<p>Bạn được mời khám phá di sản <strong>{site.Name}</strong> ({site.Location}).</p>"
+                var subject = $"[HeritageTrail] You're invited to explore: {site.Name}";
+                var body = $"<p>You have been invited to explore <strong>{site.Name}</strong> ({site.Location}) on HeritageTrail.</p>"
                          + $"<p>{site.ShortDescription}</p>"
-                         + (cleanMessage is not null ? $"<p><em>Lời nhắn:</em> {cleanMessage}</p>" : "")
-                         + $"<p><a href=\"{siteUrl}\">Xem chi tiết di sản tại đây</a></p>";
+                         + (cleanMessage is not null ? $"<p><em>Message:</em> {cleanMessage}</p>" : "")
+                         + $"<p><a href=\"{siteUrl}\">View full heritage site profile here</a></p>";
                 await emailService.SendAsync(email, subject, body);
                 sentCount++;
             }
@@ -159,7 +159,7 @@ public class HeritageSitesController(ApplicationDbContext db, IEmailService emai
         }
 
         await db.SaveChangesAsync();
-        TempData["InviteSuccess"] = $"Đã ghi nhận và gửi lời mời khám phá \"{site.Name}\" tới {sentCount}/{validEmails.Count} email.";
+        TempData["InviteSuccess"] = $"Recorded and sent invitations for \"{site.Name}\" to {sentCount}/{validEmails.Count} email(s).";
         return RedirectToAction(nameof(Details), new { id = heritageSiteId });
     }
 }

@@ -8,7 +8,7 @@ public class AboutContent
     public int Id { get; set; }
 
     [Required, StringLength(160)]
-    public string Title { get; set; } = "Về HeritageTrail";
+    public string Title { get; set; } = "About HeritageTrail";
 
     [Required]
     public string Introduction { get; set; } = string.Empty;

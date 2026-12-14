@@ -1,12 +1,12 @@
 @model LoginViewModel
 @{
-    ViewData["Title"] = "Đăng nhập";
+    ViewData["Title"] = "Login";
 }
-<!-- Form dang nhap dong bo Bootstrap 5 + Design System -->
+<!-- Member & Admin Login Form -->
 <section class="container py-5" style="max-width: 480px;">
     <div class="bg-white border rounded-4 shadow-sm p-4 p-md-5">
-        <span class="ht-eyebrow mb-2">Chào mừng trở lại</span>
-        <h1 class="ht-section-title mb-3">Đăng nhập</h1>
+        <span class="ht-eyebrow mb-2">Welcome Back</span>
+        <h1 class="ht-section-title mb-3">Sign In</h1>
 
         @if (TempData["Success"] is string ok)
         {
@@ -18,13 +18,13 @@
             <div asp-validation-summary="ModelOnly" class="alert alert-danger small" role="alert"></div>
 
             <div class="mb-3">
-                <label asp-for="Email" class="form-label fw-semibold small">Email</label>
+                <label asp-for="Email" class="form-label fw-semibold small">Email Address</label>
                 <input asp-for="Email" type="email" autocomplete="email" class="form-control" required />
                 <span asp-validation-for="Email" class="text-danger small"></span>
             </div>
 
             <div class="mb-3">
-                <label asp-for="Password" class="form-label fw-semibold small">Mật khẩu</label>
+                <label asp-for="Password" class="form-label fw-semibold small">Password</label>
                 <input asp-for="Password" type="password" autocomplete="current-password" class="form-control" required />
                 <span asp-validation-for="Password" class="text-danger small"></span>
             </div>
@@ -32,16 +32,16 @@
             <div class="d-flex justify-content-between align-items-center mb-4">
                 <div class="form-check">
                     <input asp-for="RememberMe" class="form-check-input" />
-                    <label asp-for="RememberMe" class="form-check-label small">Ghi nhớ đăng nhập</label>
+                    <label asp-for="RememberMe" class="form-check-label small">Remember me</label>
                 </div>
-                <a asp-action="ForgotPassword" class="small text-decoration-none">Quên mật khẩu?</a>
+                <a asp-action="ForgotPassword" class="small text-decoration-none">Forgot password?</a>
             </div>
 
-            <button type="submit" class="btn btn-ht-primary w-100 py-2">Đăng nhập</button>
+            <button type="submit" class="btn btn-ht-primary w-100 py-2">Login</button>
         </form>
 
         <p class="small text-center text-secondary mt-4 mb-0">
-            Chưa có tài khoản? <a asp-action="Register" class="fw-semibold">Đăng ký thành viên</a>
+            New to HeritageTrail? <a asp-action="Register" class="fw-semibold">Create an account</a>
         </p>
     </div>
 </section>

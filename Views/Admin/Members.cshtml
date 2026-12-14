@@ -1,3 +1,85 @@
 @model IEnumerable<HeritageTrail.Models.ApplicationUser>
-@{ ViewData["Title"] = "Thành viên"; }
-<section class="container"><h1>Thành viên</h1><div class="info-panel table-scroll"><table><thead><tr><th>Họ tên</th><th>Email</th><th>Ngày tạo</th></tr></thead><tbody>@foreach (var u in Model) { <tr><td>@u.FullName</td><td>@u.Email</td><td>@u.CreatedAt.ToString("dd/MM/yyyy")</td></tr> }</tbody></table></div></section>
+@{
+    ViewData["Title"] = "Manage Members";
+    var currentUserId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+}
+<!-- Admin member directory with Lock / Unlock account controls (FR-16) -->
+<section class="container py-4 py-md-5">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+        <div>
+            <span class="ht-eyebrow mb-1">Admin · Members</span>
+            <h1 class="ht-section-title mb-0">Registered Members (@Model.Count())</h1>
+        </div>
+        <a class="btn btn-ht-outline btn-sm" asp-action="Index"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Dashboard</a>
+    </div>
+
+    @if (TempData["Success"] is string ok)
+    {
+        <div class="alert alert-success">@ok</div>
+    }
+    @if (TempData["Error"] is string err)
+    {
+        <div class="alert alert-danger">@err</div>
+    }
+
+    <div class="bg-white border rounded-3 shadow-sm overflow-hidden">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Full Name</th>
+                        <th>Email / Phone</th>
+                        <th>Occupation · Organization</th>
+                        <th>Joined</th>
+                        <th>Status</th>
+                        <th class="text-end">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var u in Model)
+                    {
+                        var isLocked = u.LockoutEnd.HasValue && u.LockoutEnd > DateTimeOffset.UtcNow;
+                        <tr>
+                            <td class="fw-semibold">@u.FullName</td>
+                            <td class="small">
+                                <div>@u.Email</div>
+                                @if (!string.IsNullOrWhiteSpace(u.PhoneNumber))
+                                {
+                                    <div class="text-secondary">@u.PhoneNumber</div>
+                                }
+                            </td>
+                            <td class="small text-secondary">
+                                @(string.IsNullOrWhiteSpace(u.Occupation) ? "—" : u.Occupation)
+                                @if (!string.IsNullOrWhiteSpace(u.Organization))
+                                {
+                                    <span> · @u.Organization</span>
+                                }
+                            </td>
+                            <td class="small text-secondary">@u.CreatedAt.ToString("dd MMM yyyy")</td>
+                            <td>
+                                <span class="badge @(isLocked ? "text-bg-danger" : "text-bg-success")">
+                                    @(isLocked ? "Locked" : "Active")
+                                </span>
+                            </td>
+                            <td class="text-end">
+                                @if (u.Id != currentUserId)
+                                {
+                                    <form asp-action="ToggleMemberLock" method="post" class="m-0">
+                                        <input type="hidden" name="id" value="@u.Id" />
+                                        <button type="submit" class="btn btn-sm @(isLocked ? "btn-outline-success" : "btn-outline-danger")">
+                                            @(isLocked ? "Unlock" : "Lock")
+                                        </button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <span class="small text-secondary">Current Account</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>

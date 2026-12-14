@@ -1,80 +1,80 @@
 @model RegisterViewModel
 @{
-    ViewData["Title"] = "Đăng ký thành viên";
+    ViewData["Title"] = "Member Registration";
 }
-<!-- Form dang ky tai khoan gom thong tin ca nhan va nghe nghiep (FR-01) -->
+<!-- Member Registration Form with personal and professional details (FR-01) -->
 <section class="container py-5" style="max-width: 680px;">
     <div class="bg-white border rounded-4 shadow-sm p-4 p-md-5">
-        <span class="ht-eyebrow mb-2">Thành viên HeritageTrail</span>
-        <h1 class="ht-section-title mb-2">Đăng ký tài khoản</h1>
-        <p class="small text-secondary mb-4">Tạo tài khoản để gửi câu hỏi nghiên cứu, đăng ký quan tâm sự kiện và mời bạn bè cùng khám phá di sản.</p>
+        <span class="ht-eyebrow mb-2">HeritageTrail Membership</span>
+        <h1 class="ht-section-title mb-2">Create an Account</h1>
+        <p class="small text-secondary mb-4">Register as a member to raise heritage queries, express interest in events, and invite friends to explore monuments.</p>
 
         <form method="post">
             <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
 
             <div class="row g-3">
                 <div class="col-md-6">
-                    <label asp-for="FullName" class="form-label fw-semibold small">Họ và tên *</label>
+                    <label asp-for="FullName" class="form-label fw-semibold small">Full Name *</label>
                     <input asp-for="FullName" class="form-control" required />
                     <span asp-validation-for="FullName" class="text-danger small"></span>
                 </div>
                 <div class="col-md-6">
-                    <label asp-for="Email" class="form-label fw-semibold small">Email *</label>
+                    <label asp-for="Email" class="form-label fw-semibold small">Email Address *</label>
                     <input asp-for="Email" type="email" class="form-control" required />
                     <span asp-validation-for="Email" class="text-danger small"></span>
                 </div>
 
                 <div class="col-md-6">
-                    <label asp-for="PhoneNumber" class="form-label fw-semibold small">Số điện thoại</label>
-                    <input asp-for="PhoneNumber" class="form-control" placeholder="09xx xxx xxx" />
+                    <label asp-for="PhoneNumber" class="form-label fw-semibold small">Phone Number</label>
+                    <input asp-for="PhoneNumber" class="form-control" placeholder="+91 / +84 ..." />
                     <span asp-validation-for="PhoneNumber" class="text-danger small"></span>
                 </div>
                 <div class="col-md-6">
-                    <label asp-for="DateOfBirth" class="form-label fw-semibold small">Ngày sinh</label>
+                    <label asp-for="DateOfBirth" class="form-label fw-semibold small">Date of Birth</label>
                     <input asp-for="DateOfBirth" type="date" class="form-control" />
                 </div>
 
                 <div class="col-md-6">
-                    <label asp-for="Occupation" class="form-label fw-semibold small">Nghề nghiệp</label>
-                    <input asp-for="Occupation" class="form-control" placeholder="Sinh viên, Kiến trúc sư..." />
+                    <label asp-for="Occupation" class="form-label fw-semibold small">Occupation</label>
+                    <input asp-for="Occupation" class="form-control" placeholder="Student, Architect, Historian..." />
                 </div>
                 <div class="col-md-6">
-                    <label asp-for="Organization" class="form-label fw-semibold small">Cơ quan / Trường học</label>
-                    <input asp-for="Organization" class="form-control" placeholder="Aptech, Đại học..." />
+                    <label asp-for="Organization" class="form-label fw-semibold small">Organization / Institution</label>
+                    <input asp-for="Organization" class="form-control" placeholder="Aptech, University..." />
                 </div>
 
                 <div class="col-12">
-                    <label asp-for="InterestArea" class="form-label fw-semibold small">Nhóm di sản quan tâm</label>
+                    <label asp-for="InterestArea" class="form-label fw-semibold small">Heritage Interest Area</label>
                     <select asp-for="InterestArea" class="form-select">
-                        <option value="">-- Chọn nhóm di sản yêu thích --</option>
-                        <option value="Forts">Forts — Pháo đài</option>
-                        <option value="Palaces">Palaces — Cung điện</option>
-                        <option value="Museums">Museums — Bảo tàng</option>
-                        <option value="Temples">Temples — Đền &amp; Chùa</option>
-                        <option value="Monuments">Monuments — Di tích</option>
-                        <option value="Others">Others — Địa điểm khác</option>
+                        <option value="">-- Select your favourite heritage category --</option>
+                        <option value="Forts">Forts</option>
+                        <option value="Palaces">Palaces</option>
+                        <option value="Museums">Museums</option>
+                        <option value="Temples">Temples</option>
+                        <option value="Monuments">Monuments</option>
+                        <option value="Others">Others</option>
                     </select>
                 </div>
 
                 <div class="col-md-6">
-                    <label asp-for="Password" class="form-label fw-semibold small">Mật khẩu * (tối thiểu 8 ký tự, có số)</label>
+                    <label asp-for="Password" class="form-label fw-semibold small">Password * (min 8 chars, include digit)</label>
                     <input asp-for="Password" type="password" class="form-control" required />
                     <span asp-validation-for="Password" class="text-danger small"></span>
                 </div>
                 <div class="col-md-6">
-                    <label asp-for="ConfirmPassword" class="form-label fw-semibold small">Xác nhận mật khẩu *</label>
+                    <label asp-for="ConfirmPassword" class="form-label fw-semibold small">Confirm Password *</label>
                     <input asp-for="ConfirmPassword" type="password" class="form-control" required />
                     <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
                 </div>
 
                 <div class="col-12 pt-2">
-                    <button type="submit" class="btn btn-ht-primary w-100 py-2">Hoàn tất đăng ký</button>
+                    <button type="submit" class="btn btn-ht-primary w-100 py-2">Complete Registration</button>
                 </div>
             </div>
         </form>
 
         <p class="small text-center text-secondary mt-4 mb-0">
-            Đã có tài khoản? <a asp-action="Login" class="fw-semibold">Đăng nhập ngay</a>
+            Already have an account? <a asp-action="Login" class="fw-semibold">Login now</a>
         </p>
     </div>
 </section>

@@ -1,3 +1,43 @@
 @model IEnumerable<HeritageTrail.Models.CategoryActivityHistory>
-@{ ViewData["Title"] = "Lịch sử danh mục"; }
-<section class="container"><h1>Lịch sử hoạt động danh mục</h1><form method="get" class="filter-bar"><input name="search" value="@ViewBag.Search" placeholder="Tìm danh mục hoặc hành động" /><button class="btn">Tìm kiếm</button><a class="btn btn-outline" asp-action="CategoryHistoryCsv" asp-route-search="@ViewBag.Search">Xuất CSV</a></form><div class="info-panel table-scroll"><table><thead><tr><th>Thời gian</th><th>Danh mục</th><th>Hành động</th><th>Chi tiết</th></tr></thead><tbody>@foreach (var row in Model) { <tr><td>@row.CreatedAt.ToString("dd/MM/yyyy HH:mm")</td><td>@row.Category?.Name</td><td>@row.Action</td><td>@row.Details</td></tr> }</tbody></table></div></section>
+@{ ViewData["Title"] = "Category Activity History"; }
+<section class="container py-4 py-md-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <span class="ht-eyebrow mb-1">Admin · Audit Log</span>
+            <h1 class="ht-section-title mb-0">Category Activity History</h1>
+        </div>
+        <a class="btn btn-ht-outline btn-sm" asp-action="Index"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Dashboard</a>
+    </div>
+    <form method="get" class="bg-white border rounded-3 shadow-sm p-3 mb-4">
+        <div class="row g-2 align-items-center">
+            <div class="col-md-7"><input name="search" value="@ViewBag.Search" class="form-control" placeholder="Search by category or action..." /></div>
+            <div class="col-md-2 d-grid"><button class="btn btn-ht-primary">Search</button></div>
+            <div class="col-md-3 d-grid"><a class="btn btn-ht-outline" asp-action="CategoryHistoryCsv" asp-route-search="@ViewBag.Search">Export CSV</a></div>
+        </div>
+    </form>
+    <div class="bg-white border rounded-3 shadow-sm overflow-hidden">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Timestamp</th>
+                        <th>Category</th>
+                        <th>Action</th>
+                        <th>Details</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var row in Model)
+                    {
+                        <tr>
+                            <td class="small text-secondary">@row.CreatedAt.ToString("dd MMM yyyy, HH:mm")</td>
+                            <td class="fw-semibold">@row.Category?.Name</td>
+                            <td><span class="badge text-bg-light border">@row.Action</span></td>
+                            <td class="small">@row.Details</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>

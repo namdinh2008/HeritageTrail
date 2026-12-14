@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<!-- Layout dung chung HeritageTrail (ASP.NET Core MVC + Bootstrap 5) -->
+<!-- Shared HeritageTrail Layout (ASP.NET Core MVC + Bootstrap 5) -->
 @{
     var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "Home";
     var currentAction = ViewContext.RouteData.Values["action"]?.ToString() ?? "Index";
 }
-<html lang="vi">
+<html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - HeritageTrail</title>
 
-    <!-- Google Fonts: Playfair Display (tieu de) + Inter (noi dung), ho tro day du tieng Viet -->
+    <!-- Google Fonts: Playfair Display (display headings) + Inter (body UI) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
@@ -23,14 +23,14 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
 <body>
-    <!-- Lien ket bo qua dieu huong cho nguoi dung ban phim -->
-    <a class="ht-skip-link" href="#main-content">Chuyển đến nội dung chính</a>
+    <!-- Skip-to-content link for keyboard accessibility -->
+    <a class="ht-skip-link" href="#main-content">Skip to main content</a>
 
-    <!-- Thanh dieu huong chinh: giu dung 7 muc theo thu tu bat buoc trong AGENTS.md -->
+    <!-- Primary navigation bar: exact 7 required menu items in specification order -->
     <header class="sticky-top">
-        <nav class="navbar navbar-expand-lg ht-navbar" aria-label="Điều hướng chính">
+        <nav class="navbar navbar-expand-lg ht-navbar" aria-label="Main navigation">
             <div class="container">
-                <!-- Thuong hieu HeritageTrail -->
+                <!-- HeritageTrail Brand -->
                 <a class="ht-brand" asp-controller="Home" asp-action="Index">
                     <span class="ht-brand-mark" aria-hidden="true">
                         <i class="bi bi-bank2"></i>
@@ -41,12 +41,12 @@
                     </span>
                 </a>
 
-                <!-- Nut mo menu tren man hinh nho -->
-                <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#htMainNav" aria-controls="htMainNav" aria-expanded="false" aria-label="Mở menu điều hướng">
+                <!-- Mobile navigation toggle -->
+                <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#htMainNav" aria-controls="htMainNav" aria-expanded="false" aria-label="Toggle navigation menu">
                     <span class="navbar-toggler-icon"></span>
                 </button>
 
-                <!-- 7 muc menu chinh: Home, Heritage Sites, Explore, About us, Events, Gallery, REGISTER -->
+                <!-- Exact 7 primary menus: Home, Heritage Sites, Explore, About us, Events, Gallery, REGISTER -->
                 <div class="collapse navbar-collapse" id="htMainNav">
                     <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1 mt-3 mt-lg-0">
                         <li class="nav-item">
@@ -72,7 +72,7 @@
                         </li>
                     </ul>
 
-                    <!-- Cum tai khoan gon gang canh REGISTER (Login hoac Ho so / Quan tri / Dang xuat) -->
+                    <!-- Compact account controls beside REGISTER -->
                     <div class="d-flex align-items-center gap-2 ms-lg-3 mt-3 mt-lg-0 pt-2 pt-lg-0 border-top border-lg-0">
                         @if (User.Identity?.IsAuthenticated == true)
                         {
@@ -86,10 +86,10 @@
                                 <i class="bi bi-chat-left-text me-1" aria-hidden="true"></i>Queries
                             </a>
                             <a class="btn btn-sm btn-ht-outline" asp-controller="Account" asp-action="Profile" title="@User.Identity.Name">
-                                <i class="bi bi-person-circle me-1" aria-hidden="true"></i>Hồ sơ
+                                <i class="bi bi-person-circle me-1" aria-hidden="true"></i>Profile
                             </a>
                             <form asp-controller="Account" asp-action="Logout" method="post" class="m-0">
-                                <button type="submit" class="btn btn-sm btn-outline-secondary">Đăng xuất</button>
+                                <button type="submit" class="btn btn-sm btn-outline-secondary">Logout</button>
                             </form>
                         }
                         else
@@ -104,16 +104,16 @@
         </nav>
     </header>
 
-    <!-- Noi dung chinh cua tung view -->
+    <!-- Main page content -->
     <main id="main-content">
         @RenderBody()
     </main>
 
-    <!-- Chan trang 4 cot nen toi: giam khoang trong va thong nhat dieu huong -->
+    <!-- 4-column dark editorial footer -->
     <footer class="ht-footer">
         <div class="container">
             <div class="row g-4">
-                <!-- Cot 1: Thuong hieu va su menh -->
+                <!-- Column 1: Brand & Mission -->
                 <div class="col-lg-4 col-md-6">
                     <div class="d-flex align-items-center gap-2 mb-3">
                         <span class="ht-brand-mark" aria-hidden="true">
@@ -125,16 +125,16 @@
                         </div>
                     </div>
                     <p class="small mb-3" style="color: #D6D3D1; max-width: 36ch;">
-                        Nền tảng lưu trữ và khám phá di sản lịch sử, kiến trúc và văn hoá — kết nối cộng đồng qua các chương trình nhận thức, triển lãm và hành trình đi bộ di sản.
+                        A digital archive and community platform dedicated to preserving historic architecture, cultural landmarks, exhibitions, and guided Heritage Walks.
                     </p>
                     <p class="small mb-0" style="color: #A8A29E;">
                         <i class="bi bi-envelope me-2" aria-hidden="true"></i>contact@heritagetrail.local
                     </p>
                 </div>
 
-                <!-- Cot 2: 7 muc dieu huong chinh -->
+                <!-- Column 2: Navigation -->
                 <div class="col-lg-2 col-md-6 col-6">
-                    <h2 class="ht-footer-heading">Điều hướng</h2>
+                    <h2 class="ht-footer-heading">Navigation</h2>
                     <ul class="list-unstyled mb-0">
                         <li><a class="ht-footer-link" asp-controller="Home" asp-action="Index">Home</a></li>
                         <li><a class="ht-footer-link" asp-controller="HeritageSites" asp-action="Index">Heritage Sites</a></li>
@@ -147,20 +147,20 @@
                     </ul>
                 </div>
 
-                <!-- Cot 3: 6 danh muc di san -->
+                <!-- Column 3: 6 Heritage Categories -->
                 <div class="col-lg-3 col-md-6 col-6">
-                    <h2 class="ht-footer-heading">Danh mục di sản</h2>
+                    <h2 class="ht-footer-heading">Heritage Categories</h2>
                     <ul class="list-unstyled mb-0">
-                        <li><a class="ht-footer-link" asp-controller="HeritageSites" asp-action="Index">Forts — Pháo đài</a></li>
-                        <li><a class="ht-footer-link" asp-controller="HeritageSites" asp-action="Index">Palaces — Cung điện</a></li>
-                        <li><a class="ht-footer-link" asp-controller="HeritageSites" asp-action="Index">Museums — Bảo tàng</a></li>
-                        <li><a class="ht-footer-link" asp-controller="HeritageSites" asp-action="Index">Temples — Đền &amp; Chùa</a></li>
-                        <li><a class="ht-footer-link" asp-controller="HeritageSites" asp-action="Index">Monuments — Di tích</a></li>
-                        <li><a class="ht-footer-link" asp-controller="HeritageSites" asp-action="Index">Others — Địa điểm khác</a></li>
+                        <li><a class="ht-footer-link" asp-controller="HeritageSites" asp-action="Index">Forts</a></li>
+                        <li><a class="ht-footer-link" asp-controller="HeritageSites" asp-action="Index">Palaces</a></li>
+                        <li><a class="ht-footer-link" asp-controller="HeritageSites" asp-action="Index">Museums</a></li>
+                        <li><a class="ht-footer-link" asp-controller="HeritageSites" asp-action="Index">Temples</a></li>
+                        <li><a class="ht-footer-link" asp-controller="HeritageSites" asp-action="Index">Monuments</a></li>
+                        <li><a class="ht-footer-link" asp-controller="HeritageSites" asp-action="Index">Others</a></li>
                     </ul>
                 </div>
 
-                <!-- Cot 4: 4 nhom chuong trinh Our Programmes -->
+                <!-- Column 4: 4 Our Programmes -->
                 <div class="col-lg-3 col-md-6">
                     <h2 class="ht-footer-heading">Our Programmes</h2>
                     <ul class="list-unstyled mb-3">
@@ -170,12 +170,12 @@
                         <li><a class="ht-footer-link" asp-controller="Events" asp-action="Index">Heritage Walks</a></li>
                     </ul>
                     <a class="btn btn-sm btn-ht-primary" asp-controller="Account" asp-action="Register">
-                        Đăng ký thành viên <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                        Join as a Member <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
                     </a>
                 </div>
             </div>
 
-            <!-- Dong ban quyen cuoi trang -->
+            <!-- Copyright bar -->
             <div class="ht-footer-bottom d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
                 <span>&copy; @DateTime.Now.Year HeritageTrail — eProject.</span>
                 <span>Bootstrap 5 · Museum &amp; Heritage Editorial Design System</span>
@@ -183,7 +183,7 @@
         </div>
     </footer>
 
-    <!-- Bootstrap 5.3.3 Bundle JS & Script du an -->
+    <!-- Bootstrap 5.3.3 Bundle JS & Project Script -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)

@@ -1,17 +1,17 @@
 @model ProfileViewModel
 @{
-    ViewData["Title"] = "Hồ sơ cá nhân";
+    ViewData["Title"] = "My Profile";
 }
-<!-- Trang ho so ca nhan + lien ket nhanh den My Queries va Doi mat khau -->
+<!-- Member Profile page with quick links to My Queries and Change Password -->
 <section class="container py-5" style="max-width: 720px;">
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
         <div>
-            <span class="ht-eyebrow mb-1">Tài khoản</span>
-            <h1 class="ht-section-title mb-0">Hồ sơ cá nhân</h1>
+            <span class="ht-eyebrow mb-1">Account</span>
+            <h1 class="ht-section-title mb-0">My Profile</h1>
         </div>
         <div class="d-flex gap-2">
             <a class="btn btn-ht-outline btn-sm" asp-action="MyQueries"><i class="bi bi-chat-left-text me-1" aria-hidden="true"></i>My Queries</a>
-            <a class="btn btn-ht-outline btn-sm" asp-action="ChangePassword"><i class="bi bi-key me-1" aria-hidden="true"></i>Đổi mật khẩu</a>
+            <a class="btn btn-ht-outline btn-sm" asp-action="ChangePassword"><i class="bi bi-key me-1" aria-hidden="true"></i>Change Password</a>
         </div>
     </div>
 
@@ -24,39 +24,39 @@
         <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
         <div class="row g-3">
             <div class="col-md-6">
-                <label asp-for="FullName" class="form-label fw-semibold small">Họ và tên *</label>
+                <label asp-for="FullName" class="form-label fw-semibold small">Full Name *</label>
                 <input asp-for="FullName" class="form-control" required />
             </div>
             <div class="col-md-6">
-                <label asp-for="Email" class="form-label fw-semibold small">Email *</label>
+                <label asp-for="Email" class="form-label fw-semibold small">Email Address *</label>
                 <input asp-for="Email" type="email" class="form-control" required />
             </div>
             <div class="col-md-6">
-                <label asp-for="PhoneNumber" class="form-label fw-semibold small">Số điện thoại</label>
+                <label asp-for="PhoneNumber" class="form-label fw-semibold small">Phone Number</label>
                 <input asp-for="PhoneNumber" class="form-control" />
             </div>
             <div class="col-md-6">
-                <label asp-for="DateOfBirth" class="form-label fw-semibold small">Ngày sinh</label>
+                <label asp-for="DateOfBirth" class="form-label fw-semibold small">Date of Birth</label>
                 <input asp-for="DateOfBirth" type="date" class="form-control" />
             </div>
             <div class="col-md-6">
-                <label asp-for="Occupation" class="form-label fw-semibold small">Nghề nghiệp</label>
+                <label asp-for="Occupation" class="form-label fw-semibold small">Occupation</label>
                 <input asp-for="Occupation" class="form-control" />
             </div>
             <div class="col-md-6">
-                <label asp-for="Organization" class="form-label fw-semibold small">Cơ quan / Tổ chức</label>
+                <label asp-for="Organization" class="form-label fw-semibold small">Organization / Institution</label>
                 <input asp-for="Organization" class="form-control" />
             </div>
             <div class="col-md-6">
-                <label asp-for="InterestArea" class="form-label fw-semibold small">Nhóm di sản quan tâm</label>
+                <label asp-for="InterestArea" class="form-label fw-semibold small">Heritage Interest Area</label>
                 <input asp-for="InterestArea" class="form-control" />
             </div>
             <div class="col-md-6">
-                <label asp-for="Address" class="form-label fw-semibold small">Địa chỉ</label>
+                <label asp-for="Address" class="form-label fw-semibold small">Address</label>
                 <input asp-for="Address" class="form-control" />
             </div>
             <div class="col-12 pt-2">
-                <button type="submit" class="btn btn-ht-primary">Lưu thay đổi</button>
+                <button type="submit" class="btn btn-ht-primary">Save Changes</button>
             </div>
         </div>
     </form>

@@ -6,37 +6,37 @@ namespace HeritageTrail.ViewModels;
 public class RegisterViewModel
 {
     [Required, StringLength(100)]
-    [Display(Name = "Họ và tên")]
+    [Display(Name = "Full Name")]
     public string FullName { get; set; } = "";
 
     [Required, EmailAddress]
     public string Email { get; set; } = "";
 
     [Phone, StringLength(25)]
-    [Display(Name = "Số điện thoại")]
+    [Display(Name = "Phone Number")]
     public string? PhoneNumber { get; set; }
 
     [DataType(DataType.Date)]
-    [Display(Name = "Ngày sinh")]
+    [Display(Name = "Date of Birth")]
     public DateTime? DateOfBirth { get; set; }
 
     [StringLength(120)]
-    [Display(Name = "Nghề nghiệp")]
+    [Display(Name = "Occupation")]
     public string? Occupation { get; set; }
 
     [StringLength(160)]
-    [Display(Name = "Cơ quan / Tổ chức")]
+    [Display(Name = "Organization / Institution")]
     public string? Organization { get; set; }
 
     [StringLength(120)]
-    [Display(Name = "Lĩnh vực di sản quan tâm")]
+    [Display(Name = "Heritage Interest Area")]
     public string? InterestArea { get; set; }
 
     [Required, DataType(DataType.Password), MinLength(8)]
-    [Display(Name = "Mật khẩu")]
+    [Display(Name = "Password")]
     public string Password { get; set; } = "";
 
     [Required, DataType(DataType.Password), Compare(nameof(Password))]
-    [Display(Name = "Xác nhận mật khẩu")]
+    [Display(Name = "Confirm Password")]
     public string ConfirmPassword { get; set; } = "";
 }

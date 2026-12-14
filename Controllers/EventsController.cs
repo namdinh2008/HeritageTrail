@@ -6,8 +6,10 @@ using Microsoft.EntityFrameworkCore;
 
 namespace HeritageTrail.Controllers;
 
+// Controller quan ly su kien / Our Programmes va chuc nang gui quan tam (I'm interested)
 public class EventsController(ApplicationDbContext db) : Controller
 {
+    // Loc danh sach su kien theo tu khoa, danh muc va trang thai thoi gian (Upcoming/Ongoing/Past)
     public async Task<IActionResult> Index(string? search, int? categoryId, string? status)
     {
         var now = DateTime.UtcNow;
@@ -33,12 +35,14 @@ public class EventsController(ApplicationDbContext db) : Controller
         return View(await query.OrderBy(x => x.StartAt).Take(100).ToListAsync());
     }
 
+    // Xem chi tiet mot su kien va so luot nguoi dung quan tam
     public async Task<IActionResult> Details(int id)
     {
         var item = await db.Events.Include(x => x.Category).Include(x => x.Interests).FirstOrDefaultAsync(x => x.Id == id && x.Status == EventStatus.Published);
         return item is null ? NotFound() : View(item);
     }
 
+    // Bat/tat trang thai quan tam (I'm interested) - moi nguoi dung chi tinh 1 lan moi su kien
     [Authorize]
     [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> ToggleInterest(int eventId)

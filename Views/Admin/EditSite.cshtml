@@ -1,18 +1,18 @@
 @model HeritageSite
 @{
-    ViewData["Title"] = "Chỉnh sửa di sản";
+    ViewData["Title"] = "Edit Heritage Site";
     var categories = ViewBag.Categories as List<Category> ?? new();
     var allSites = ViewBag.AllSites as List<HeritageSite> ?? new();
     var selectedIds = ViewBag.SelectedRelatedIds as HashSet<int> ?? new();
 }
-<!-- Form chinh sua di san: cap nhat du 5 truong bat buoc, di san lien quan va upload anh -->
+<!-- Edit Heritage Site form: updates all 5 required fields, related sites, and image upload -->
 <section class="container py-4 py-md-5" style="max-width: 860px;">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
-            <span class="ht-eyebrow mb-1">Admin · Di sản</span>
-            <h1 class="ht-section-title mb-0">Chỉnh sửa: @Model.Name</h1>
+            <span class="ht-eyebrow mb-1">Admin · Heritage Sites</span>
+            <h1 class="ht-section-title mb-0">Edit: @Model.Name</h1>
         </div>
-        <a class="btn btn-ht-outline btn-sm" asp-action="Sites"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Quay lại</a>
+        <a class="btn btn-ht-outline btn-sm" asp-action="Sites"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Back</a>
     </div>
 
     <form method="post" enctype="multipart/form-data" class="bg-white border rounded-3 shadow-sm p-4">
@@ -21,12 +21,12 @@
 
         <div class="row g-3">
             <div class="col-md-8">
-                <label asp-for="Name" class="form-label fw-semibold">Tên di sản (Site Name) *</label>
+                <label asp-for="Name" class="form-label fw-semibold">Site Name *</label>
                 <input asp-for="Name" class="form-control" required />
                 <span asp-validation-for="Name" class="text-danger small"></span>
             </div>
             <div class="col-md-4">
-                <label asp-for="CategoryId" class="form-label fw-semibold">Danh mục *</label>
+                <label asp-for="CategoryId" class="form-label fw-semibold">Category *</label>
                 <select asp-for="CategoryId" class="form-select" required>
                     @foreach (var c in categories)
                     {
@@ -36,53 +36,53 @@
             </div>
 
             <div class="col-md-6">
-                <label asp-for="Location" class="form-label fw-semibold">Địa điểm (Location)</label>
+                <label asp-for="Location" class="form-label fw-semibold">Location</label>
                 <input asp-for="Location" class="form-control" />
             </div>
             <div class="col-md-6">
-                <label asp-for="Address" class="form-label fw-semibold">Địa chỉ chi tiết</label>
+                <label asp-for="Address" class="form-label fw-semibold">Detailed Address</label>
                 <input asp-for="Address" class="form-control" />
             </div>
 
             <div class="col-12">
-                <label asp-for="ShortDescription" class="form-label fw-semibold">Mô tả ngắn *</label>
+                <label asp-for="ShortDescription" class="form-label fw-semibold">Short Description *</label>
                 <textarea asp-for="ShortDescription" class="form-control" rows="2" required></textarea>
                 <span asp-validation-for="ShortDescription" class="text-danger small"></span>
             </div>
 
             <div class="col-12">
-                <label asp-for="HistoricalBackground" class="form-label fw-semibold">Lịch sử hình thành (Historical Background)</label>
+                <label asp-for="HistoricalBackground" class="form-label fw-semibold">Historical Background</label>
                 <textarea asp-for="HistoricalBackground" class="form-control" rows="4"></textarea>
             </div>
 
             <div class="col-12">
-                <label asp-for="ArchitectureSignificance" class="form-label fw-semibold">Kiến trúc &amp; Ý nghĩa (Architecture and Significance)</label>
+                <label asp-for="ArchitectureSignificance" class="form-label fw-semibold">Architecture and Significance</label>
                 <textarea asp-for="ArchitectureSignificance" class="form-control" rows="4"></textarea>
             </div>
 
             <div class="col-12">
-                <label asp-for="Description" class="form-label fw-semibold">Mô tả tổng quan</label>
+                <label asp-for="Description" class="form-label fw-semibold">General Overview</label>
                 <textarea asp-for="Description" class="form-control" rows="3"></textarea>
             </div>
 
             <div class="col-md-6">
-                <label class="form-label fw-semibold">Tải ảnh đại diện mới (JPG/PNG/WEBP, &le; 5MB)</label>
+                <label class="form-label fw-semibold">Upload New Cover Image (JPG/PNG/WEBP, &le; 5MB)</label>
                 <input type="file" name="imageFile" accept=".jpg,.jpeg,.png,.webp" class="form-control" />
             </div>
             <div class="col-md-6">
-                <label asp-for="MainImageUrl" class="form-label fw-semibold">URL ảnh hiện tại</label>
+                <label asp-for="MainImageUrl" class="form-label fw-semibold">Current Image URL</label>
                 <input asp-for="MainImageUrl" class="form-control" />
             </div>
 
             <div class="col-12">
-                <label asp-for="GoogleMapsUrl" class="form-label fw-semibold">Liên kết Google Maps</label>
+                <label asp-for="GoogleMapsUrl" class="form-label fw-semibold">Google Maps Link</label>
                 <input asp-for="GoogleMapsUrl" class="form-control" />
             </div>
 
             @if (allSites.Count > 0)
             {
                 <div class="col-12">
-                    <label class="form-label fw-semibold">Di sản liên quan (Related Heritage Sites)</label>
+                    <label class="form-label fw-semibold">Related Heritage Sites</label>
                     <div class="border rounded-2 p-3 bg-light" style="max-height: 180px; overflow-y: auto;">
                         <div class="row g-2">
                             @foreach (var other in allSites)
@@ -102,17 +102,17 @@
             <div class="col-12 d-flex gap-4 pt-2">
                 <div class="form-check">
                     <input asp-for="IsFeatured" class="form-check-input" />
-                    <label asp-for="IsFeatured" class="form-check-label">Nổi bật trên trang chủ</label>
+                    <label asp-for="IsFeatured" class="form-check-label">Feature on Homepage</label>
                 </div>
                 <div class="form-check">
                     <input asp-for="IsPublished" class="form-check-input" />
-                    <label asp-for="IsPublished" class="form-check-label">Xuất bản công khai</label>
+                    <label asp-for="IsPublished" class="form-check-label">Publish Publicly</label>
                 </div>
             </div>
 
             <div class="col-12 pt-3 border-top d-flex gap-2">
-                <button type="submit" class="btn btn-ht-primary">Cập nhật di sản</button>
-                <a class="btn btn-ht-outline" asp-action="Sites">Huỷ</a>
+                <button type="submit" class="btn btn-ht-primary">Update Heritage Site</button>
+                <a class="btn btn-ht-outline" asp-action="Sites">Cancel</a>
             </div>
         </div>
     </form>

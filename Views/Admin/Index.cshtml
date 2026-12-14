@@ -2,53 +2,53 @@
 <section class="admin-shell">
     <aside class="admin-sidebar">
         <a class="brand" asp-controller="Home" asp-action="Index">✦ HeritageTrail</a>
-        <a class="active" asp-action="Index">Tổng quan</a>
-        <a asp-action="Sites">Di sản</a>
-        <a asp-action="OtherLocations">Địa điểm khác</a>
-        <a asp-action="Categories">Danh mục</a>
-        <a asp-action="Events">Sự kiện</a>
-        <a asp-action="GalleryManage">Thư viện</a>
-        <a asp-action="Members">Thành viên</a>
-        <a asp-action="Queries">Truy vấn</a>
-        <a asp-action="CategoryHistory">Lịch sử danh mục</a>
-        <a asp-action="About">Nội dung giới thiệu</a>
-        <a asp-controller="Home" asp-action="Index">Về trang chủ</a>
+        <a class="active" asp-action="Index">Dashboard</a>
+        <a asp-action="Sites">Heritage Sites</a>
+        <a asp-action="OtherLocations">Other Locations</a>
+        <a asp-action="Categories">Categories</a>
+        <a asp-action="Events">Events</a>
+        <a asp-action="GalleryManage">Gallery</a>
+        <a asp-action="Members">Members</a>
+        <a asp-action="Queries">Queries</a>
+        <a asp-action="CategoryHistory">Category History</a>
+        <a asp-action="About">About &amp; Contact</a>
+        <a asp-controller="Home" asp-action="Index">Back to Website</a>
     </aside>
     <div class="admin-content">
         <div class="section-heading">
             <div>
-                <span class="eyebrow green">KHU VỰC QUẢN TRỊ</span>
-                <h1>Tổng quan</h1>
+                <span class="eyebrow green">ADMINISTRATION</span>
+                <h1>Dashboard Overview</h1>
             </div>
-            <a class="btn" asp-action="CreateSite">+ Thêm di sản</a>
+            <a class="btn" asp-action="CreateSite">+ Add Heritage Site</a>
         </div>
         <div class="stat-grid">
             <div class="stat-card">
-                <small>Tổng di sản</small>
+                <small>Total Heritage Sites</small>
                 <strong>@ViewBag.SiteCount</strong>
             </div>
             <div class="stat-card">
-                <small>Sự kiện</small>
+                <small>Total Events</small>
                 <strong>@ViewBag.EventCount</strong>
             </div>
             <div class="stat-card">
-                <small>Truy vấn mới</small>
+                <small>New Queries</small>
                 <strong>@ViewBag.NewQueryCount</strong>
             </div>
             <div class="stat-card">
-                <small>Người dùng</small>
+                <small>Registered Members</small>
                 <strong>@ViewBag.UserCount</strong>
             </div>
         </div>
         <div class="info-panel">
-            <h2>Di sản cập nhật gần đây</h2>
+            <h2>Recently Updated Heritage Sites</h2>
             <div class="table-scroll">
                 <table>
                     <thead>
                         <tr>
-                            <th>Tên</th>
-                            <th>Địa điểm</th>
-                            <th>Trạng thái</th>
+                            <th>Site Name</th>
+                            <th>Location</th>
+                            <th>Status</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -57,7 +57,7 @@
                             <tr>
                                 <td>@site.Name</td>
                                 <td>@site.Location</td>
-                                <td>@(site.IsPublished ? "Đã xuất bản" : "Bản nháp")</td>
+                                <td>@(site.IsPublished ? "Published" : "Draft")</td>
                             </tr>
                         }
                     </tbody>

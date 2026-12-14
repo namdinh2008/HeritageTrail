@@ -6,25 +6,25 @@
     int totalPages = ViewBag.TotalPages is int tp ? tp : 1;
     int totalCount = ViewBag.TotalCount is int tc ? tc : Model.Count();
 }
-<!-- Trang Explore: tim kiem theo tu khoa, danh muc, khu vuc + phan trang Bootstrap 5 -->
+<!-- Explore Page: multi-criteria search (keyword, category, location) + interactive Leaflet map + pagination -->
 <section class="page-banner">
     <div class="container">
-        <span class="ht-eyebrow mb-2">Khám phá nâng cao</span>
-        <h1 class="ht-section-title mb-2">Explore Di sản</h1>
-        <p class="mb-0 text-secondary">Lọc di sản theo từ khoá, 6 nhóm danh mục và khu vực địa lý.</p>
+        <span class="ht-eyebrow mb-2">Interactive Discovery</span>
+        <h1 class="ht-section-title mb-2">Explore Heritage Sites</h1>
+        <p class="mb-0 text-secondary">Filter monuments by keyword, six heritage categories, and geographic region on an interactive map.</p>
     </div>
 </section>
 
 <section class="container py-4 py-md-5">
-    <!-- Bo loc 3 tieu chi: tu khoa, danh muc, khu vuc -->
+    <!-- 3-criteria Filter Bar -->
     <form method="get" class="bg-white border rounded-3 shadow-sm p-3 mb-4">
         <div class="row g-2 align-items-center">
             <div class="col-md-4">
-                <input name="search" value="@ViewBag.Search" class="form-control" placeholder="Từ khoá di sản..." />
+                <input name="search" value="@ViewBag.Search" class="form-control" placeholder="Site keyword..." />
             </div>
             <div class="col-md-3">
                 <select name="categoryId" class="form-select">
-                    <option value="">Tất cả danh mục</option>
+                    <option value="">All Categories</option>
                     @foreach (var c in categories)
                     {
                         <option value="@c.Id" selected="@(ViewBag.CategoryId == c.Id)">@c.Name</option>
@@ -32,40 +32,39 @@
                 </select>
             </div>
             <div class="col-md-3">
-                <input name="location" value="@ViewBag.Location" class="form-control" placeholder="Khu vực (vd: Việt Nam, Ấn Độ)..." />
+                <input name="location" value="@ViewBag.Location" class="form-control" placeholder="Region (e.g., India, Vietnam)..." />
             </div>
             <div class="col-md-2 d-grid">
                 <button type="submit" class="btn btn-ht-primary">
-                    <i class="bi bi-funnel me-1" aria-hidden="true"></i>Lọc
+                    <i class="bi bi-funnel me-1" aria-hidden="true"></i>Filter
                 </button>
             </div>
         </div>
     </form>
 
     <div class="row g-4">
-        <!-- Cot trai: Khung ban do kham pha -->
+        <!-- Left column: Interactive Leaflet Map -->
         <div class="col-lg-5">
             <div class="bg-white border rounded-3 shadow-sm p-4 h-100 d-flex flex-column justify-content-between">
                 <div>
-                    <span class="ht-eyebrow mb-2">Bản đồ hành trình</span>
-                    <h2 class="h4 mb-2">Không gian địa lý di sản</h2>
-                    <p class="small text-secondary mb-3">Tìm thấy <strong class="text-dark">@totalCount</strong> điểm di sản phù hợp với bộ lọc hiện tại.</p>
+                    <span class="ht-eyebrow mb-2">Heritage Trail Map</span>
+                    <h2 class="h4 mb-2">Geographic Overview</h2>
+                    <p class="small text-secondary mb-3">Found <strong class="text-dark">@totalCount</strong> heritage sites matching your current filter.</p>
                 </div>
-                <div class="map-preview flex-grow-1 my-2">
-                    <i class="bi bi-geo-alt-fill fs-1 text-primary" aria-hidden="true"></i>
-                    <strong>Bản đồ Explore HeritageTrail</strong>
-                    <small class="text-secondary">Hiển thị phân bố các di sản tại Việt Nam, Ấn Độ và khu vực châu Á. Nhấn vào từng di sản bên cạnh để xem hồ sơ chi tiết và liên kết Google Maps.</small>
-                </div>
+                <div id="exploreMap" class="rounded-3 border flex-grow-1 my-2" style="min-height: 380px; width: 100%; z-index: 1;" aria-label="Interactive map of heritage sites"></div>
+                <p class="small text-secondary mb-0 mt-2">
+                    <i class="bi bi-info-circle me-1" aria-hidden="true"></i>Click any marker on the map to preview the site and open its full profile.
+                </p>
             </div>
         </div>
 
-        <!-- Cot phai: Danh sach ket qua + phan trang -->
+        <!-- Right column: Matching sites list + pagination -->
         <div class="col-lg-7">
             <div class="d-flex justify-content-between align-items-center mb-3">
-                <h2 class="h5 mb-0">Địa điểm phù hợp (@totalCount)</h2>
+                <h2 class="h5 mb-0">Matching Locations (@totalCount)</h2>
                 @if (totalPages > 1)
                 {
-                    <span class="small text-secondary">Trang @currentPage / @totalPages</span>
+                    <span class="small text-secondary">Page @currentPage of @totalPages</span>
                 }
             </div>
 
@@ -78,7 +77,7 @@
                             <img src="@(site.MainImageUrl ?? "/images/placeholder.svg")" alt="@site.Name" style="width: 112px; height: 84px; object-fit: cover; border-radius: 8px;" class="flex-shrink-0" loading="lazy" />
                             <div class="flex-grow-1">
                                 <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
-                                    <span class="ht-badge-category">@(site.Category?.Name ?? "Di sản")</span>
+                                    <span class="ht-badge-category">@(site.Category?.Name ?? "Heritage")</span>
                                     <span class="small text-secondary"><i class="bi bi-geo-alt me-1" aria-hidden="true"></i>@site.Location</span>
                                 </div>
                                 <h3 class="h6 fw-bold mb-1">
@@ -87,7 +86,7 @@
                                 <p class="small text-secondary mb-0">@site.ShortDescription</p>
                             </div>
                             <a class="btn btn-sm btn-ht-outline flex-shrink-0" asp-controller="HeritageSites" asp-action="Details" asp-route-id="@site.Id">
-                                Chi tiết
+                                Details
                             </a>
                         </article>
                     }
@@ -95,10 +94,10 @@
 
                 @if (totalPages > 1)
                 {
-                    <nav class="mt-4 d-flex justify-content-center" aria-label="Phân trang Explore">
+                    <nav class="mt-4 d-flex justify-content-center" aria-label="Explore pagination">
                         <ul class="pagination pagination-sm">
                             <li class="page-item @(currentPage <= 1 ? "disabled" : "")">
-                                <a class="page-link" asp-action="Index" asp-route-page="@(currentPage - 1)" asp-route-search="@ViewBag.Search" asp-route-categoryId="@ViewBag.CategoryId" asp-route-location="@ViewBag.Location">Trước</a>
+                                <a class="page-link" asp-action="Index" asp-route-page="@(currentPage - 1)" asp-route-search="@ViewBag.Search" asp-route-categoryId="@ViewBag.CategoryId" asp-route-location="@ViewBag.Location">Previous</a>
                             </li>
                             @for (int i = 1; i <= totalPages; i++)
                             {
@@ -107,7 +106,7 @@
                                 </li>
                             }
                             <li class="page-item @(currentPage >= totalPages ? "disabled" : "")">
-                                <a class="page-link" asp-action="Index" asp-route-page="@(currentPage + 1)" asp-route-search="@ViewBag.Search" asp-route-categoryId="@ViewBag.CategoryId" asp-route-location="@ViewBag.Location">Sau</a>
+                                <a class="page-link" asp-action="Index" asp-route-page="@(currentPage + 1)" asp-route-search="@ViewBag.Search" asp-route-categoryId="@ViewBag.CategoryId" asp-route-location="@ViewBag.Location">Next</a>
                             </li>
                         </ul>
                     </nav>
@@ -116,10 +115,79 @@
             else
             {
                 <div class="bg-white border rounded-3 p-5 text-center">
-                    <p class="fw-semibold mb-2">Không tìm thấy di sản phù hợp với bộ lọc.</p>
-                    <a class="btn btn-sm btn-ht-outline" asp-action="Index">Xoá bộ lọc</a>
+                    <p class="fw-semibold mb-2">No heritage sites match your filter criteria.</p>
+                    <a class="btn btn-sm btn-ht-outline" asp-action="Index">Clear Filters</a>
                 </div>
             }
         </div>
     </div>
 </section>
+
+@section Scripts {
+    <!-- Interactive Leaflet 1.9.4 + OpenStreetMap map -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        (function () {
+            var mapEl = document.getElementById('exploreMap');
+            if (!mapEl || typeof L === 'undefined') return;
+
+            var map = L.map('exploreMap').setView([18.5, 95.0], 4);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 18,
+                attribution: '&copy; OpenStreetMap contributors'
+            }).addTo(map);
+
+            // Maps location keywords to geographic coordinates for interactive map markers
+            var knownCoords = [
+                { key: 'hanoi', coords: [21.0285, 105.8542] },
+                { key: 'hue', coords: [16.4698, 107.5784] },
+                { key: 'hoi an', coords: [15.8801, 108.3380] },
+                { key: 'my son', coords: [15.7644, 108.1243] },
+                { key: 'quang nam', coords: [15.8801, 108.3380] },
+                { key: 'da nang', coords: [16.0608, 108.2236] },
+                { key: 'ninh binh', coords: [20.2506, 105.9745] },
+                { key: 'thanh hoa', coords: [20.0778, 105.6048] },
+                { key: 'delhi', coords: [28.6562, 77.2410] },
+                { key: 'jaipur', coords: [26.9855, 75.8513] },
+                { key: 'agra', coords: [27.1751, 78.0421] },
+                { key: 'mysuru', coords: [12.3052, 76.6552] },
+                { key: 'madurai', coords: [9.9195, 78.1193] },
+                { key: 'odisha', coords: [19.8876, 86.0945] },
+                { key: 'karnataka', coords: [15.3350, 76.4600] },
+                { key: 'siem reap', coords: [13.4125, 103.8670] }
+            ];
+
+            function resolveCoords(name, location, idx) {
+                var hay = ((name || '') + ' ' + (location || '')).toLowerCase();
+                for (var i = 0; i < knownCoords.length; i++) {
+                    if (hay.indexOf(knownCoords[i].key) !== -1) {
+                        var jitter = (idx % 5) * 0.015;
+                        return [knownCoords[i].coords[0] + jitter, knownCoords[i].coords[1] + jitter];
+                    }
+                }
+                return [16.05 + (idx * 0.2), 106.0 + (idx * 0.2)];
+            }
+
+            var sites = [
+                @foreach (var s in Model)
+                {
+                    <text>{ id: @s.Id, name: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(s.Name)), location: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(s.Location ?? "")) },</text>
+                }
+            ];
+
+            var bounds = [];
+            sites.forEach(function (s, idx) {
+                var pos = resolveCoords(s.name, s.location, idx);
+                bounds.push(pos);
+                L.marker(pos)
+                    .addTo(map)
+                    .bindPopup('<strong>' + s.name + '</strong><br/>' + s.location + '<br/><a href="/HeritageSites/Details/' + s.id + '">View Profile &rarr;</a>');
+            });
+
+            if (bounds.length > 0) {
+                map.fitBounds(bounds, { padding: [30, 30], maxZoom: 7 });
+            }
+        })();
+    </script>
+}

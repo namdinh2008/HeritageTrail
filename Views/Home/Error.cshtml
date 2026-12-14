@@ -1,1 +1,6 @@
-@{ ViewData["Title"] = "Có lỗi xảy ra"; }<section class="container narrow"><h1>Có lỗi xảy ra</h1><p>Vui lòng thử lại sau.</p></section>
+@{ ViewData["Title"] = "Error"; }
+<section class="container py-5 text-center">
+    <h1 class="ht-section-title mb-2">Something went wrong</h1>
+    <p class="text-secondary mb-4">An unexpected error occurred while processing your request. Please try again later.</p>
+    <a class="btn btn-ht-primary" asp-controller="Home" asp-action="Index">Return to Home</a>
+</section>

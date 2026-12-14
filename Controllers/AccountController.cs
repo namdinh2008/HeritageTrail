@@ -61,7 +61,7 @@ public class AccountController(
             if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl)) return Redirect(returnUrl);
             return RedirectToAction("Index", "Home");
         }
-        ModelState.AddModelError("", "Email hoặc mật khẩu không chính xác.");
+        ModelState.AddModelError("", "Invalid email address or password.");
         return View(model);
     }
 
@@ -119,7 +119,7 @@ public class AccountController(
             await userManager.SetUserNameAsync(user, model.Email);
         }
         await userManager.UpdateAsync(user);
-        TempData["Success"] = "Đã cập nhật hồ sơ.";
+        TempData["Success"] = "Profile updated successfully.";
         return RedirectToAction(nameof(Profile));
     }
 
@@ -156,7 +156,7 @@ public class AccountController(
             return View(model);
         }
         await signInManager.RefreshSignInAsync(user);
-        TempData["Success"] = "Đã đổi mật khẩu.";
+        TempData["Success"] = "Password changed successfully.";
         return RedirectToAction(nameof(Profile));
     }
 
@@ -175,7 +175,7 @@ public class AccountController(
             TempData["ResetToken"] = token;
             TempData["ResetEmail"] = model.Email;
         }
-        TempData["Success"] = "Nếu email tồn tại, hệ thống đã tạo liên kết đặt lại mật khẩu.";
+        TempData["Success"] = "If the email exists, a password reset link has been generated.";
         return RedirectToAction(nameof(ForgotPassword));
     }
 
@@ -194,7 +194,7 @@ public class AccountController(
         var user = await userManager.FindByIdAsync(model.UserId);
         if (user is null)
         {
-            ModelState.AddModelError("", "Liên kết đặt lại mật khẩu không hợp lệ.");
+            ModelState.AddModelError("", "Invalid or expired password reset link.");
             return View(model);
         }
         var result = await userManager.ResetPasswordAsync(user, model.Token, model.Password);
@@ -203,7 +203,7 @@ public class AccountController(
             foreach (var error in result.Errors) ModelState.AddModelError("", error.Description);
             return View(model);
         }
-        TempData["Success"] = "Đặt lại mật khẩu thành công. Vui lòng đăng nhập lại.";
+        TempData["Success"] = "Password reset successfully. Please sign in again.";
         return RedirectToAction(nameof(Login));
     }
 }

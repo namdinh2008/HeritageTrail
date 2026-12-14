@@ -2,15 +2,15 @@
 @{
     ViewData["Title"] = "About us";
 }
-<!-- Trang About us: hien thi day du 6 muc con theo quy dinh eProject (What we do, Our mission, Our team, Our achievements, Our supporters, Read About us) -->
+<!-- About us page: displays all 6 required eProject sub-sections (What we do, Our mission, Our team, Our achievements, Our supporters, Read About us) -->
 <section class="page-banner">
     <div class="container">
         <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3">
             <div>
                 <span class="ht-eyebrow mb-2">About HeritageTrail</span>
-                <h1 class="ht-section-title mb-2">@(string.IsNullOrWhiteSpace(Model.Title) ? "Về HeritageTrail" : Model.Title)</h1>
+                <h1 class="ht-section-title mb-2">@(string.IsNullOrWhiteSpace(Model.Title) ? "About HeritageTrail" : Model.Title)</h1>
                 <p class="mb-0 text-secondary" style="max-width: 64ch;">
-                    @(string.IsNullOrWhiteSpace(Model.Introduction) ? "HeritageTrail kết nối cộng đồng yêu di sản thông qua kho tư liệu lịch sử, kiến trúc và các chương trình nhận thức văn hoá." : Model.Introduction)
+                    @(string.IsNullOrWhiteSpace(Model.Introduction) ? "HeritageTrail connects communities with historical architecture, verified archival profiles, and cultural preservation programmes." : Model.Introduction)
                 </p>
             </div>
             <a class="btn btn-ht-primary align-self-start align-self-md-auto" asp-action="Contact">
@@ -26,9 +26,9 @@
         <div class="col-md-6">
             <article class="bg-white border rounded-3 shadow-sm p-4 h-100">
                 <span class="ht-eyebrow mb-2">01 · What we do</span>
-                <h2 class="h4 mb-3">Chúng tôi làm gì</h2>
+                <h2 class="h4 mb-3">What We Do</h2>
                 <p class="text-secondary mb-0" style="white-space: pre-line;">
-                    @(!string.IsNullOrWhiteSpace(Model.WhatWeDo) ? Model.WhatWeDo : "HeritageTrail cung cấp kho tư liệu chuẩn xác về các di sản lịch sử, kiến trúc và tổ chức các chương trình nhận thức, triển lãm, hoạt động văn hoá và Heritage Walks.")
+                    @(!string.IsNullOrWhiteSpace(Model.WhatWeDo) ? Model.WhatWeDo : "HeritageTrail curates verified historical and architectural profiles across six heritage categories and hosts community programmes including Heritage Awareness, Cultural Activities, Exhibitions, and Heritage Walks.")
                 </p>
             </article>
         </div>
@@ -37,9 +37,9 @@
         <div class="col-md-6">
             <article class="bg-white border rounded-3 shadow-sm p-4 h-100">
                 <span class="ht-eyebrow mb-2">02 · Our mission</span>
-                <h2 class="h4 mb-3">Sứ mệnh của chúng tôi</h2>
+                <h2 class="h4 mb-3">Our Mission</h2>
                 <p class="text-secondary mb-0" style="white-space: pre-line;">
-                    @(!string.IsNullOrWhiteSpace(Model.Mission) ? Model.Mission : "Giúp mọi người khám phá, thấu hiểu và chung tay gìn giữ các giá trị di sản văn hoá, lịch sử cho thế hệ tương lai.")
+                    @(!string.IsNullOrWhiteSpace(Model.Mission) ? Model.Mission : "To inspire appreciation for cultural monuments and empower future generations to safeguard historic treasures.")
                 </p>
             </article>
         </div>
@@ -48,9 +48,9 @@
         <div class="col-md-6">
             <article class="bg-white border rounded-3 shadow-sm p-4 h-100">
                 <span class="ht-eyebrow mb-2">03 · Our team</span>
-                <h2 class="h4 mb-3">Đội ngũ thực hiện</h2>
+                <h2 class="h4 mb-3">Our Team</h2>
                 <p class="text-secondary mb-0" style="white-space: pre-line;">
-                    @(!string.IsNullOrWhiteSpace(Model.OurTeam) ? Model.OurTeam : "Đội ngũ nghiên cứu văn hoá, biên tập nội dung và phát triển nền tảng số tâm huyết với công tác bảo tồn di sản.")
+                    @(!string.IsNullOrWhiteSpace(Model.OurTeam) ? Model.OurTeam : "A dedicated team of cultural researchers, archival editors, and software engineers committed to open heritage preservation.")
                 </p>
             </article>
         </div>
@@ -59,9 +59,9 @@
         <div class="col-md-6">
             <article class="bg-white border rounded-3 shadow-sm p-4 h-100">
                 <span class="ht-eyebrow mb-2">04 · Our achievements</span>
-                <h2 class="h4 mb-3">Thành tựu nổi bật</h2>
+                <h2 class="h4 mb-3">Our Achievements</h2>
                 <p class="text-secondary mb-0" style="white-space: pre-line;">
-                    @(!string.IsNullOrWhiteSpace(Model.OurAchievements) ? Model.OurAchievements : "Số hoá hồ sơ nhiều quần thể di sản tiêu biểu, kết nối hàng nghìn người tham gia các buổi triển lãm và hành trình đi bộ di sản.")
+                    @(!string.IsNullOrWhiteSpace(Model.OurAchievements) ? Model.OurAchievements : "Digitized 20+ landmark heritage profiles, curated 30+ archival photographs, and connected thousands of visitors with guided exhibitions and Heritage Walks.")
                 </p>
             </article>
         </div>
@@ -70,9 +70,9 @@
         <div class="col-md-6">
             <article class="bg-white border rounded-3 shadow-sm p-4 h-100">
                 <span class="ht-eyebrow mb-2">05 · Our supporters</span>
-                <h2 class="h4 mb-3">Đơn vị đồng hành</h2>
+                <h2 class="h4 mb-3">Our Supporters</h2>
                 <p class="text-secondary mb-0" style="white-space: pre-line;">
-                    @(!string.IsNullOrWhiteSpace(Model.OurSupporters) ? Model.OurSupporters : "Các bảo tàng, trung tâm văn hoá, trường đại học và cộng đồng tình nguyện viên yêu di sản trên khắp cả nước.")
+                    @(!string.IsNullOrWhiteSpace(Model.OurSupporters) ? Model.OurSupporters : "Partner museums, cultural centers, universities, and passionate heritage volunteers worldwide.")
                 </p>
             </article>
         </div>
@@ -81,24 +81,24 @@
         <div class="col-md-6">
             <article class="bg-white border rounded-3 shadow-sm p-4 h-100">
                 <span class="ht-eyebrow mb-2">06 · Read About us</span>
-                <h2 class="h4 mb-3">Câu chuyện HeritageTrail</h2>
+                <h2 class="h4 mb-3">Read About Us</h2>
                 <p class="text-secondary mb-0" style="white-space: pre-line;">
-                    @(!string.IsNullOrWhiteSpace(Model.ReadAboutUs) ? Model.ReadAboutUs : (!string.IsNullOrWhiteSpace(Model.OriginStory) ? Model.OriginStory : "HeritageTrail ra đời với mong muốn trở thành điểm dừng chân duy nhất, tin cậy và thân thiện cho mọi hành trình khám phá di sản."))
+                    @(!string.IsNullOrWhiteSpace(Model.ReadAboutUs) ? Model.ReadAboutUs : (!string.IsNullOrWhiteSpace(Model.OriginStory) ? Model.OriginStory : "HeritageTrail was created to serve as a single trusted destination for exploring living heritage and connecting with conservation initiatives."))
                 </p>
             </article>
         </div>
     </div>
 
-    <!-- Hop dieu huong sang trang Contact Us rieng -->
+    <!-- Dedicated Contact Us CTA -->
     <div class="ht-cta-box mt-5">
         <div class="row align-items-center g-3">
             <div class="col-lg-8">
-                <h2 class="ht-serif text-white mb-2">Có câu hỏi về di sản hoặc chương trình?</h2>
-                <p class="mb-0" style="color: #D6D3D1;">Liên hệ trực tiếp hoặc gửi câu hỏi (Query) để đội ngũ quản trị viên phản hồi sớm nhất.</p>
+                <h2 class="ht-serif text-white mb-2">Have a Question About a Site or Programme?</h2>
+                <p class="mb-0" style="color: #D6D3D1;">Reach out directly or raise a query so our curatorial team can respond promptly.</p>
             </div>
             <div class="col-lg-4 text-lg-end">
                 <a class="btn btn-ht-primary btn-lg" asp-action="Contact">
-                    Mở trang Contact Us <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                    Go to Contact Us <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
                 </a>
             </div>
         </div>

@@ -1,19 +1,19 @@
 @model IEnumerable<ContactQuery>
 @{
-    ViewData["Title"] = "Quản lý truy vấn (Queries)";
+    ViewData["Title"] = "Manage Queries";
     var currentStatus = ViewBag.Status as string ?? "";
 }
-<!-- Trang Admin xem, loc va nhap noi dung tra loi cho tung Query (FR-09 / UC20) -->
+<!-- Admin Query Management: view, filter, and send official replies (FR-09 / UC20) -->
 <section class="container py-4 py-md-5">
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
         <div>
-            <span class="ht-eyebrow mb-1">Admin · Hỗ trợ người dùng</span>
-            <h1 class="ht-section-title mb-0">Quản lý Truy vấn (Queries)</h1>
+            <span class="ht-eyebrow mb-1">Admin · User Support</span>
+            <h1 class="ht-section-title mb-0">Manage User Queries</h1>
         </div>
         <div class="d-flex flex-wrap gap-2">
-            <a class="btn btn-sm @(string.IsNullOrEmpty(currentStatus) ? "btn-ht-primary" : "btn-ht-outline")" asp-action="Queries">Tất cả</a>
-            <a class="btn btn-sm @(currentStatus == "New" ? "btn-ht-primary" : "btn-ht-outline")" asp-action="Queries" asp-route-status="New">Chờ trả lời</a>
-            <a class="btn btn-sm @(currentStatus == "Replied" ? "btn-ht-primary" : "btn-ht-outline")" asp-action="Queries" asp-route-status="Replied">Đã trả lời</a>
+            <a class="btn btn-sm @(string.IsNullOrEmpty(currentStatus) ? "btn-ht-primary" : "btn-ht-outline")" asp-action="Queries">All</a>
+            <a class="btn btn-sm @(currentStatus == "New" ? "btn-ht-primary" : "btn-ht-outline")" asp-action="Queries" asp-route-status="New">Pending</a>
+            <a class="btn btn-sm @(currentStatus == "Replied" ? "btn-ht-primary" : "btn-ht-outline")" asp-action="Queries" asp-route-status="Replied">Replied</a>
             <a class="btn btn-sm btn-ht-outline" asp-action="Index"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Dashboard</a>
         </div>
     </div>
@@ -37,7 +37,7 @@
                         <div>
                             <h2 class="h5 mb-1">@q.Subject</h2>
                             <div class="small text-secondary">
-                                <strong>@q.SenderName</strong> (@q.Email) · @q.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm")
+                                <strong>@q.SenderName</strong> (@q.Email) · @q.CreatedAt.ToLocalTime().ToString("dd MMM yyyy, HH:mm")
                             </div>
                         </div>
                         <span class="badge @(q.Status == QueryStatus.Replied ? "text-bg-success" : "text-bg-warning")">
@@ -51,26 +51,26 @@
                     {
                         <div class="p-3 rounded-3 mb-3 border-start border-4" style="background-color: var(--ht-accent-tint); border-color: var(--ht-accent) !important;">
                             <div class="small fw-semibold mb-1" style="color: var(--ht-accent-hover);">
-                                Đã trả lời bởi @(q.RepliedBy ?? "Admin")
+                                Replied by @(q.RepliedBy ?? "Admin")
                                 @if (q.RepliedAt.HasValue)
                                 {
-                                    <span class="fw-normal text-secondary">· @q.RepliedAt.Value.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</span>
+                                    <span class="fw-normal text-secondary">· @q.RepliedAt.Value.ToLocalTime().ToString("dd MMM yyyy, HH:mm")</span>
                                 }
                             </div>
                             <p class="small mb-0" style="white-space: pre-line;">@q.ReplyContent</p>
                         </div>
                     }
 
-                    <!-- Form nhap / cap nhat cau tra loi cua Admin -->
+                    <!-- Admin Reply Form -->
                     <form asp-action="ReplyQuery" method="post" class="mt-2">
                         <input type="hidden" name="id" value="@q.Id" />
                         <label class="form-label small fw-semibold mb-1">
-                            @(string.IsNullOrWhiteSpace(q.ReplyContent) ? "Nhập câu trả lời" : "Cập nhật câu trả lời")
+                            @(string.IsNullOrWhiteSpace(q.ReplyContent) ? "Write Official Reply" : "Update Official Reply")
                         </label>
                         <div class="d-flex flex-column flex-md-row gap-2">
-                            <textarea name="replyContent" class="form-control form-control-sm" rows="2" required placeholder="Nhập nội dung phản hồi tới người dùng...">@q.ReplyContent</textarea>
+                            <textarea name="replyContent" class="form-control form-control-sm" rows="2" required placeholder="Type your response to the user...">@q.ReplyContent</textarea>
                             <button type="submit" class="btn btn-ht-primary btn-sm align-self-md-end flex-shrink-0 px-3">
-                                <i class="bi bi-send me-1" aria-hidden="true"></i>Lưu phản hồi
+                                <i class="bi bi-send me-1" aria-hidden="true"></i>Save Reply
                             </button>
                         </div>
                     </form>
@@ -81,7 +81,7 @@
     else
     {
         <div class="bg-white border rounded-3 p-5 text-center text-secondary">
-            Không có truy vấn nào phù hợp.
+            No matching queries found.
         </div>
     }
 </section>

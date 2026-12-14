@@ -4,8 +4,10 @@ using HeritageTrail.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
+// Diem vao cua ung dung HeritageTrail (ASP.NET Core MVC + EF Core 9 + Identity)
 var builder = WebApplication.CreateBuilder(args);
 
+// Dang ky MVC, DbContext SQL Server va ASP.NET Identity
 builder.Services.AddControllersWithViews();
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
@@ -27,6 +29,7 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.AccessDeniedPath = "/Account/AccessDenied";
 });
 
+// Dang ky dich vu luu anh cuc bo (<= 5MB) va gui email (SMTP / Dev log)
 builder.Services.AddScoped<IImageStorageService, LocalImageStorageService>();
 builder.Services.AddScoped<IEmailService, LocalEmailService>();
 
@@ -44,6 +47,7 @@ app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
 
+// Tu dong chay EF Core Migrations va nap du lieu mau khi khoi dong ung dung
 using (var scope = app.Services.CreateScope())
 {
     await DbInitializer.InitializeAsync(scope.ServiceProvider);

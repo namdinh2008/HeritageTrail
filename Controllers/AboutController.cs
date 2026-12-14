@@ -52,7 +52,7 @@ public class AboutController(ApplicationDbContext db) : Controller
 
         db.ContactQueries.Add(model);
         await db.SaveChangesAsync();
-        TempData["Success"] = "Cảm ơn bạn! Câu hỏi của bạn đã được ghi nhận và sẽ sớm được quản trị viên phản hồi.";
+        TempData["Success"] = "Thank you! Your query has been received and will be answered by an administrator shortly.";
         return RedirectToAction(nameof(Contact));
     }
 }

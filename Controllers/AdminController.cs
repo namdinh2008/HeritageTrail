@@ -9,7 +9,7 @@ namespace HeritageTrail.Controllers;
 
 // Khu vuc quan tri (chi tai khoan role Admin duoc truy cap)
 [Authorize(Roles = "Admin")]
-public class AdminController(ApplicationDbContext db, IImageStorageService imageStorage) : Controller
+public class AdminController(ApplicationDbContext db, IImageStorageService imageStorage, IEmailService emailService) : Controller
 {
     public async Task<IActionResult> Index()
     {
@@ -77,7 +77,7 @@ public class AdminController(ApplicationDbContext db, IImageStorageService image
             await SyncRelatedSitesAsync(model.Id, relatedSiteIds);
         }
 
-        TempData["Success"] = $"Đã thêm di sản \"{model.Name}\".";
+        TempData["Success"] = $"Added heritage site \"{model.Name}\".";
         return RedirectToAction(nameof(Sites));
     }
 
@@ -146,7 +146,7 @@ public class AdminController(ApplicationDbContext db, IImageStorageService image
         await db.SaveChangesAsync();
         await SyncRelatedSitesAsync(existing.Id, relatedSiteIds ?? []);
 
-        TempData["Success"] = $"Đã cập nhật di sản \"{existing.Name}\".";
+        TempData["Success"] = $"Updated heritage site \"{existing.Name}\".";
         return RedirectToAction(nameof(Sites));
     }
 
@@ -160,7 +160,7 @@ public class AdminController(ApplicationDbContext db, IImageStorageService image
         site.IsPublished = false;
         site.IsFeatured = false;
         await db.SaveChangesAsync();
-        TempData["Success"] = $"Đã ẩn (soft delete) di sản \"{site.Name}\".";
+        TempData["Success"] = $"Archived (soft-deleted) heritage site \"{site.Name}\".";
         return RedirectToAction(nameof(Sites));
     }
 
@@ -206,13 +206,13 @@ public class AdminController(ApplicationDbContext db, IImageStorageService image
 
         if (!ModelState.IsValid)
         {
-            TempData["Error"] = "Vui lòng nhập đầy đủ tên địa điểm.";
+            TempData["Error"] = "Please enter the location name.";
             return RedirectToAction(nameof(OtherLocations));
         }
 
         db.OtherLocations.Add(model);
         await db.SaveChangesAsync();
-        TempData["Success"] = $"Đã thêm địa điểm \"{model.Name}\".";
+        TempData["Success"] = $"Added location \"{model.Name}\".";
         return RedirectToAction(nameof(OtherLocations));
     }
 
@@ -233,7 +233,7 @@ public class AdminController(ApplicationDbContext db, IImageStorageService image
         if (loc is null) return NotFound();
         db.OtherLocations.Remove(loc);
         await db.SaveChangesAsync();
-        TempData["Success"] = "Đã xoá địa điểm.";
+        TempData["Success"] = "Location deleted successfully.";
         return RedirectToAction(nameof(OtherLocations));
     }
 
@@ -257,7 +257,7 @@ public class AdminController(ApplicationDbContext db, IImageStorageService image
         if (query is null) return NotFound();
         if (string.IsNullOrWhiteSpace(replyContent))
         {
-            TempData["Error"] = "Vui lòng nhập nội dung phản hồi.";
+            TempData["Error"] = "Please enter a reply message.";
             return RedirectToAction(nameof(Queries));
         }
 
@@ -266,7 +266,20 @@ public class AdminController(ApplicationDbContext db, IImageStorageService image
         query.RepliedAt = DateTime.UtcNow;
         query.Status = QueryStatus.Replied;
         await db.SaveChangesAsync();
-        TempData["Success"] = $"Đã gửi phản hồi cho câu hỏi \"{query.Subject}\".";
+
+        // Gui email thong bao tu dong den nguoi dung khi Admin tra loi Query
+        try
+        {
+            var subject = $"[HeritageTrail] Reply to your query: {query.Subject}";
+            var body = $"<p>Hello <strong>{query.SenderName}</strong>,</p>"
+                     + $"<p>A HeritageTrail administrator has replied to your query:</p>"
+                     + $"<blockquote>{query.ReplyContent}</blockquote>"
+                     + "<p>You can also sign in and review this response anytime under <strong>My Queries</strong>.</p>";
+            await emailService.SendAsync(query.Email, subject, body);
+        }
+        catch { /* Khong lam gian doan luu phan hoi neu SMTP chua cau hinh */ }
+
+        TempData["Success"] = $"Reply sent for query \"{query.Subject}\".";
         return RedirectToAction(nameof(Queries));
     }
 
@@ -291,7 +304,7 @@ public class AdminController(ApplicationDbContext db, IImageStorageService image
         if (!ModelState.IsValid) return RedirectToAction(nameof(Categories));
         db.Categories.Add(model);
         await db.SaveChangesAsync();
-        db.CategoryActivityHistories.Add(new CategoryActivityHistory { CategoryId = model.Id, Action = "Create", Details = $"Tạo danh mục {model.Name}" });
+        db.CategoryActivityHistories.Add(new CategoryActivityHistory { CategoryId = model.Id, Action = "Create", Details = $"Created category {model.Name}" });
         await db.SaveChangesAsync();
         return RedirectToAction(nameof(Categories));
     }
@@ -302,7 +315,7 @@ public class AdminController(ApplicationDbContext db, IImageStorageService image
         var category = await db.Categories.FindAsync(id);
         if (category is null) return NotFound();
         category.IsActive = !category.IsActive;
-        db.CategoryActivityHistories.Add(new CategoryActivityHistory { CategoryId = id, Action = category.IsActive ? "Activate" : "Deactivate", Details = $"Đổi trạng thái danh mục {category.Name}" });
+        db.CategoryActivityHistories.Add(new CategoryActivityHistory { CategoryId = id, Action = category.IsActive ? "Activate" : "Deactivate", Details = $"Changed status for category {category.Name}" });
         await db.SaveChangesAsync();
         return RedirectToAction(nameof(Categories));
     }
@@ -314,7 +327,7 @@ public class AdminController(ApplicationDbContext db, IImageStorageService image
         if (category is null) return NotFound();
         if (category.Events.Count > 0 || category.HeritageSites.Count > 0)
         {
-            TempData["Error"] = "Không thể xóa danh mục đang được di sản hoặc sự kiện sử dụng.";
+            TempData["Error"] = "Cannot delete a category that is currently used by heritage sites or events.";
             return RedirectToAction(nameof(Categories));
         }
         db.Categories.Remove(category);
@@ -346,11 +359,42 @@ public class AdminController(ApplicationDbContext db, IImageStorageService image
         return File(System.Text.Encoding.UTF8.GetPreamble().Concat(System.Text.Encoding.UTF8.GetBytes(csv.ToString())).ToArray(), "text/csv", "category-history.csv");
     }
 
+    // Xem danh sach thanh vien da dang ky va ho tro khoa / mo khoa tai khoan (FR-16)
     [HttpGet]
     public async Task<IActionResult> Members()
     {
-        var users = await db.Users.OrderBy(x => x.UserName).ToListAsync();
+        var users = await db.Users.OrderByDescending(x => x.CreatedAt).ToListAsync();
         return View(users);
+    }
+
+    [HttpPost, ValidateAntiForgeryToken]
+    public async Task<IActionResult> ToggleMemberLock(string id)
+    {
+        var currentUserId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+        if (id == currentUserId)
+        {
+            TempData["Error"] = "You cannot lock your own currently signed-in administrator account.";
+            return RedirectToAction(nameof(Members));
+        }
+
+        var user = await db.Users.FindAsync(id);
+        if (user is null) return NotFound();
+
+        var isLocked = user.LockoutEnd.HasValue && user.LockoutEnd > DateTimeOffset.UtcNow;
+        if (isLocked)
+        {
+            user.LockoutEnd = null;
+            TempData["Success"] = $"Unlocked account {user.Email}.";
+        }
+        else
+        {
+            user.LockoutEnabled = true;
+            user.LockoutEnd = DateTimeOffset.UtcNow.AddYears(100);
+            TempData["Success"] = $"Locked account {user.Email}.";
+        }
+
+        await db.SaveChangesAsync();
+        return RedirectToAction(nameof(Members));
     }
 
     [HttpGet]
@@ -364,7 +408,7 @@ public class AdminController(ApplicationDbContext db, IImageStorageService image
     public async Task<IActionResult> CreateEvent(Event model)
     {
         var category = await db.Categories.FirstOrDefaultAsync(x => x.Id == model.CategoryId && x.IsActive);
-        if (category is null) ModelState.AddModelError("", "Vui lòng chọn danh mục đang hoạt động.");
+        if (category is null) ModelState.AddModelError("", "Please select an active category.");
         if (!ModelState.IsValid)
         {
             ViewBag.Categories = await db.Categories.Where(x => x.IsActive).ToListAsync();
@@ -389,7 +433,7 @@ public class AdminController(ApplicationDbContext db, IImageStorageService image
     {
         if (id != model.Id) return BadRequest();
         if (!await db.Categories.AnyAsync(x => x.Id == model.CategoryId && x.IsActive))
-            ModelState.AddModelError("", "Vui lòng chọn danh mục đang hoạt động.");
+            ModelState.AddModelError("", "Please select an active category.");
         if (!ModelState.IsValid)
         {
             ViewBag.Categories = await db.Categories.Where(x => x.IsActive).ToListAsync();
@@ -483,7 +527,7 @@ public class AdminController(ApplicationDbContext db, IImageStorageService image
             existing.SocialLinks = model.SocialLinks;
         }
         await db.SaveChangesAsync();
-        TempData["Success"] = "Đã lưu nội dung giới thiệu.";
+        TempData["Success"] = "About & Contact content saved successfully.";
         return RedirectToAction(nameof(About));
     }
 
